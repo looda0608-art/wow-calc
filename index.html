@@ -1,0 +1,1011 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>와우 골팟·적중 캡 계산기 | 클래식·포에버 분배금·도핑비·골드 시세</title>
+<meta name="description" content="월드 오브 워크래프트 클래식·포에버 통합 계산기. 골팟(GDKP) 총 경매 금액·인원·경비·공장 몫·탱커/힐러 우대를 넣으면 1인당 분배 골드와 원화, 공대창에 붙여넣을 정산 문구까지. 풀도핑 비용(영약·비약·음식·무기 기름·숫돌·물약), 골드↔현금 수수료(5%·4%) 실수령액, 근접·원거리·캐스터·탱커의 적중·숙련·방어숙련 캡 대비 부족분·초과분까지 한 페이지에서. 로그인·광고 없이 무료.">
+<meta name="keywords" content="와우 계산기, 와우 클래식 계산기, 와우 포에버, 골팟 계산기, GDKP 계산기, 골팟 분배, 레이드 분배금, 공대 분배, 경매 분배 계산기, 도핑 계산기, 풀도핑 비용, 영약 시세, 골드 시세, 골드 환율, 골드 현금 환산, 수수료 계산, 와우 골드 계산기, 클래식 도핑, 탱커 우대, 힐러 우대, 공장 수수료, 적중 캡, 적중 계산기, 숙련 캡, 무기숙련, 방어숙련, 방숙 440, 캐스터 적중 16, 탱커 방숙">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="와우 클래식 계산기">
+<meta name="theme-color" content="#120e08">
+<link rel="canonical" href="https://looda0608-art.github.io/wow-calc/">
+
+<!-- 검색엔진 소유확인 (Google Search Console / 네이버 서치어드바이저) -->
+<meta name="google-site-verification" content="NUF4fiMq0T3cERy-iq_B7KkY7V-pi--slnQC7ZoZkrg" />
+<meta name="naver-site-verification" content="a16dbe80e89e8d970fc5b7e8a5c85c16edbacf37" />
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="와우 골팟 계산기">
+<meta property="og:title" content="와우 골팟 분배금·도핑비·골드 시세 계산기 (클래식·포에버)">
+<meta property="og:description" content="경매 총액·인원·경비·공장 몫·탱힐 우대만 넣으면 1인 분배 골드와 원화, 공대창 복붙 문구까지. 풀도핑 비용과 골드 수수료 실수령액도 한 번헤.">
+<meta property="og:url" content="https://looda0608-art.github.io/wow-calc/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="와우 골팟 분배금 계산기 | 도핑비·골드 환산">
+<meta name="twitter:description" content="골팟 정산, 풀도핑 비용, 골드↔현금 수수료까지 로그인 없이 무료로.">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23150f07'/%3E%3Ctext x='50' y='72' font-size='54' text-anchor='middle'%3E%E2%9A%94%EF%B8%8F%3C/text%3E%3C/svg%3E">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "와우 골팟 계산기",
+      "alternateName": "와우 클래식·포에버 골팟 분배·도핑비·골드 환산 계산기",
+      "url": "https://looda0608-art.github.io/wow-calc/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Android, iOS, Windows, macOS",
+      "inLanguage": "ko",
+      "description": "월드 오브 워크래프트 클래식·포에버의 골팟(GDKP) 경매 분배금, 풀도핑 비용, 골드↔현금 수수료 실수령액, 역할별 적중·숙련·방어숙련 캡을 계산하는 무료 웹 계산기.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "총 경매 금액·경비·공장 몫(비율/고정)·탱커·힐러 우대(비율/고정) 반영 1인당 분배 골드",
+        "분배 골드의 원화 환산과 공대창·디스코드 복붙용 정산 문구",
+        "영약·비약·음식·무기 기름·숫돌·물약 수량·단가로 1회 레이드 풀도핑 총비용",
+        "레이드 분배금 대비 도핑비 순이익 계산",
+        "골드 시세 기준 판매 수수료 5%·4% 제외 실수령 원화와 역산(필요 골드)",
+        "무기숙련·종족 보너스별 근접·원거리 적중 캡(300=9%, 305=6%)과 부족·초과분",
+        "보스 회피 상쇄 숙련 캡(26) 및 쌍수 평타 캡, 캐스터 적중 16%, 탱커 방어숙련 440 치명타 면역 판정"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "골팟 분배금은 어떻게 계산하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "먼저 총 경매 금액에서 경비(수리비·도핑 지원·재료)와 공장 몫을 뺀 분배 풀을 구합니다. 다음으로 탱커·힐러 우대를 반영한 가중치 합(탱커 수×가중치 + 힐러 수×가중치 + 딜러 수)으로 나누면 1단위 몫이 나오고, 여기에 각 직군 가중치를 곱한 값이 1인당 분배 골드입니다. 예를 들어 25인 공대에서 12,500골드, 경비 500골드, 공장 몫 5%, 탱커 +50%·힐러 +20% 우대라면 분배 풀 11,400골드가 탱커 619골드·힐러 495골드·딜러 413골드로 나뉩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "탱커·힐러 우대는 몇 %가 일반적인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "공대마다 다르지만 클래식·포에버 골팟에서는 탱커 30~100%, 힐러 10~30% 추가 지급이 흔하고, 힐러는 '딜러와 동일(0%)'로 두는 공대도 많습니다. 금액이 큰 우대는 분배 풀을 빠르게 줄이므로, 이 계산기로 1인 분배금이 얼마나 줄어드는지 먼저 확인하고 공대 공지에 미리 적어 두는 편이 안전합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "풀도핑 비용은 보통 얼마인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "영약 1개(대략 150~400골드), 비약 2~3종, 음식, 무기 기름이나 숫돌, 전투 물약·마나 물약까지 넣으면 1회 레이드 기준 대략 250~700골드 선이지만 서버 시세와 시기(신규 레이드 오픈 직후)에 따라 크게 달라집니다. 이 계산기는 항목별 수량·단가를 직접 넣어 합계를 내므로, 서버 경매장 시세를 그대로 입력해 쓰면 됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "골드 시세와 수수료는 어떻게 반영하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "골드 시세를 '1만 골드당 원'으로 넣으면 분배금·도핑비가 바로 원화로 환산됩니다. 현금화할 때는 판매 수수료를 빼고 실수령액을 계산하며, 기본 5%·패스 4%를 버튼으로 고를 수 있습니다. 실제 수수료율과 시세는 거래 경로와 서버에 따라 다르니 직접 확인해 입력하세요." }
+        },
+        {
+          "@type": "Question",
+          "name": "무기숙련 300과 305는 적중 캡이 얼마나 차이 나나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "63레벨 레이드 보스를 상대로 무기숙련 300이면 특수공격(노란색) 미스가 9%라 적중 9%가 필요하고, 305면 미스가 6%로 줄어 적중 6%만 맞추면 됩니다. 무기숙련 310이면 5.5%, 315면 5%까지 내려갑니다. 쌍수 평타(흰색)는 여기에 19%가 더 붙어 300일 때 28%가 필요하므로, 특수공격 캡과 평타 캡은 따로 보셔야 합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "탱커 방어숙련은 몇이어야 하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "63레벨 보스의 치명타 확률 5.6%를 없애려면 방어숙련이 440이어야 합니다. 방어숙련 1당 치명타 확률이 0.04%씩 줄어 300에서 140을 더 올려야 0%가 됩니다. 다만 방어숙련으로는 강타(크러싱 블로우)를 막을 수 없어 방패 막기나 생존기로 대응해야 합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "와우 클래식과 포에버(클래식 시대) 모두 쓸 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "네. 분배·가중치 계산은 서버 종류와 무관하게 동일하고, 도핑 항목도 직접 추가·수정할 수 있어 확장팩별 소모품 이름과 가격을 그대로 넣을 수 있습니다. 골드 시세만 서버·시즌에 맞게 입력하면 됩니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+:root{
+  --bg:#0c0906;
+  --bg2:#120d07;
+  --card:#191207;
+  --card2:#1f1709;
+  --line:#3b2e18;
+  --line2:#54401f;
+  --gold:#d9b45a;
+  --gold-strong:#f2cd6b;
+  --gold-dim:#a98a45;
+  --text:#f0e7d4;
+  --muted:#a99a7c;
+  --green:#7fcf8a;
+  --red:#e8746a;
+  --blue:#7fb6e0;
+  --radius:14px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(1100px 500px at 50% -140px, rgba(217,180,90,.16), transparent 62%),
+    radial-gradient(700px 400px at 100% 100%, rgba(120,80,30,.14), transparent 60%),
+    var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",Roboto,sans-serif;
+  line-height:1.55;
+  font-size:15px;
+  -webkit-text-size-adjust:100%;
+}
+.wrap{max-width:960px;margin:0 auto;padding:18px 14px 64px}
+header.hero{text-align:center;padding:14px 4px 6px}
+.badge{display:inline-block;font-size:11px;letter-spacing:.14em;color:var(--gold-dim);border:1px solid var(--line2);border-radius:999px;padding:4px 11px;margin-bottom:12px}
+h1{
+  font-family:Georgia,"Times New Roman","Noto Serif KR",serif;
+  font-size:clamp(21px,5.4vw,31px);
+  line-height:1.28;margin:0 0 8px;
+  color:var(--gold-strong);
+  letter-spacing:-.01em;
+  text-shadow:0 2px 18px rgba(217,180,90,.18);
+}
+h1 small{display:block;font-family:inherit;font-size:.56em;color:var(--muted);font-weight:400;margin-top:6px;letter-spacing:0}
+.hero p{margin:0 auto;max-width:640px;color:var(--muted);font-size:13.5px}
+
+/* 시세 바 */
+.ratebar{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  background:linear-gradient(180deg,rgba(217,180,90,.10),rgba(217,180,90,.03));
+  border:1px solid var(--line2);border-radius:var(--radius);
+  padding:11px 13px;margin:16px 0 14px;
+}
+.ratebar .lbl{font-size:12.5px;color:var(--gold-dim);font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.ratebar .hint{font-size:11.5px;color:var(--muted)}
+
+/* 탭 */
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;background:#160f07;border:1px solid var(--line);border-radius:12px;padding:5px;position:sticky;top:8px;z-index:20;backdrop-filter:blur(6px)}
+.tab{
+  appearance:none;border:0;background:transparent;color:var(--muted);
+  font-family:inherit;font-size:11.5px;font-weight:700;padding:9px 2px;border-radius:9px;
+  cursor:pointer;line-height:1.25;transition:.15s;text-align:center;
+}
+.tab b{display:block;font-size:14px;margin-bottom:1px;color:inherit}
+@media(min-width:640px){.tabs{grid-template-columns:repeat(4,1fr)}.tab{font-size:13px}.tab b{font-size:16px}}
+.tab.on{background:linear-gradient(180deg,#3a2a10,#2a1e0b);color:var(--gold-strong);box-shadow:inset 0 0 0 1px var(--line2)}
+.tab:not(.on):hover{color:var(--text)}
+
+.panel{display:none;animation:fade .18s ease}
+.panel.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+.card{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-top:14px}
+.card h2{font-family:Georgia,"Noto Serif KR",serif;font-size:16px;color:var(--gold);margin:0 0 4px;display:flex;align-items:center;gap:7px}
+.card h2 .sub{font-family:inherit;font-size:11.5px;color:var(--muted);font-weight:400;margin-left:auto}
+.card>.desc{font-size:12.5px;color:var(--muted);margin:0 0 14px}
+
+.grid{display:grid;gap:11px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:640px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.g2,.g3{grid-template-columns:1fr}}
+
+.field{display:block}
+.field .fl{display:block;font-size:12px;color:var(--muted);margin-bottom:5px;font-weight:600}
+input[type=number],input[type=text],select{
+  width:100%;background:#0f0a05;color:var(--text);
+  border:1px solid var(--line);border-radius:9px;padding:10px 11px;
+  font-family:inherit;font-size:15px;font-weight:600;
+  outline:none;transition:.15s;-moz-appearance:textfield;
+}
+input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+input:focus,select:focus{border-color:var(--gold-dim);box-shadow:0 0 0 3px rgba(217,180,90,.13)}
+.unit{position:relative}
+.unit .u{position:absolute;right:11px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--muted);pointer-events:none}
+
+.btn{
+  appearance:none;border:1px solid var(--line2);background:#241a0c;color:var(--gold-strong);
+  font-family:inherit;font-size:13px;font-weight:700;padding:10px 14px;border-radius:9px;cursor:pointer;transition:.15s;
+}
+.btn:hover{background:#33240f}
+.btn.primary{background:linear-gradient(180deg,#d9b45a,#b8943f);color:#241a05;border-color:#e6c878;box-shadow:0 4px 16px rgba(217,180,90,.18)}
+.btn.primary:hover{filter:brightness(1.06)}
+.btn.sm{font-size:12px;padding:7px 10px}
+.btn.ghost{background:transparent;color:var(--muted)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+/* 결과 */
+.result{margin-top:16px;border:1px solid var(--line2);border-radius:12px;overflow:hidden;background:#150f07}
+.result .rhead{padding:9px 13px;background:linear-gradient(90deg,rgba(217,180,90,.16),rgba(217,180,90,.02));font-size:12px;color:var(--gold);font-weight:700;letter-spacing:.04em}
+.rgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line)}
+@media(max-width:560px){.rgrid{grid-template-columns:1fr 1fr}}
+.rbox{background:#150f07;padding:13px 12px}
+.rbox .rk{font-size:11.5px;color:var(--muted);margin-bottom:3px}
+.rbox .rv{font-family:Georgia,"Noto Serif KR",serif;font-size:22px;color:var(--gold-strong);font-variant-numeric:tabular-nums;line-height:1.15}
+.rbox .rv em{font-style:normal;font-size:.55em;color:var(--muted);margin-left:3px}
+.rbox .rw{font-size:12px;color:var(--text);opacity:.82;margin-top:2px;font-variant-numeric:tabular-nums}
+.rbox.hl{background:linear-gradient(180deg,#2b1f0b,#1a1206)}
+.rbox.hl .rv{color:#fff0c4}
+
+table.calc{width:100%;border-collapse:collapse;margin-top:4px;font-variant-numeric:tabular-nums}
+table.calc th{font-size:11.5px;color:var(--muted);text-align:left;font-weight:600;padding:0 6px 6px}
+table.calc td{padding:4px 0}
+table.calc td input{font-size:14px;padding:8px 9px}
+table.calc td.amt{text-align:right;padding-left:8px;font-weight:700;color:var(--gold-strong);white-space:nowrap;font-size:13.5px}
+table.calc td.del{width:34px;text-align:center}
+.del button{background:transparent;border:0;color:#8a6a4a;font-size:17px;cursor:pointer;line-height:1;padding:4px}
+.del button:hover{color:var(--red)}
+
+details.tip{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px;font-size:12.5px;color:var(--muted)}
+details.tip summary{cursor:pointer;color:var(--gold-dim);font-weight:700;outline:none}
+details.tip ul{margin:8px 0 0;padding-left:18px}
+details.tip li{margin:4px 0}
+
+textarea.copy{
+  width:100%;min-height:150px;background:#0d0803;color:#e8dcc0;border:1px solid var(--line);
+  border-radius:10px;padding:12px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:12.5px;line-height:1.65;resize:vertical;margin-top:8px;
+}
+.copied{color:var(--green);font-size:12px;font-weight:700;margin-left:6px;opacity:0;transition:.2s}
+.copied.show{opacity:1}
+
+.note{font-size:11.5px;color:var(--muted);margin:10px 0 0;line-height:1.6}
+.warn{font-size:11.5px;color:#e0a86a;background:rgba(217,180,90,.07);border:1px solid var(--line);border-radius:9px;padding:9px 11px;margin-top:12px;line-height:1.6}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;flex-wrap:wrap;max-width:100%}
+.seg button{appearance:none;border:0;background:#0f0a05;color:var(--muted);font-family:inherit;font-size:12px;font-weight:700;padding:8px 11px;cursor:pointer}
+.seg button.on{background:#33240f;color:var(--gold-strong)}
+
+footer.foot{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);line-height:1.8}
+footer.foot a{color:var(--gold-dim);text-decoration:none;border-bottom:1px dotted var(--line2)}
+.faq{margin-top:14px}
+.faq h3{font-size:13.5px;color:var(--gold);margin:14px 0 4px;font-family:Georgia,"Noto Serif KR",serif}
+.faq p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.7}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+<!-- Google tag (gtag.js) — GA4 방문자 추적 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T49T0RE5WC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T49T0RE5WC');
+</script>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <span class="badge">WOW CLASSIC · FOREVER</span>
+  <h1>와우 골팟 계산기
+    <small>분배금 · 풀도핑 비용 · 골드 시세 환산</small>
+  </h1>
+  <p>경매 총액과 인원만 넣으면 1인 분배 골드·원화·공대창 복붙 문구까지 한 번에. 풀도핑 비용과 골드 수수료, 적중·숙련·방어숙련 캡까지 네 탭으로 정리했어요. 클래식과 포에버(시대) 서버 모두 사용할 수 있습니다.</p>
+</header>
+
+<!-- 공통 골드 시세 -->
+<div class="ratebar">
+  <span class="lbl">골드 시세</span>
+  <div class="unit" style="max-width:170px">
+    <input type="number" id="rate" value="25000" min="0" step="100" inputmode="numeric" aria-label="1만 골드당 원화 시세">
+    <span class="u">원 / 1만G</span>
+  </div>
+  <span class="hint">서버 시세를 넣으면 모든 탭의 원화 환산에 반영됩니다 (예시값)</span>
+</div>
+
+<!-- 탭 -->
+<div class="tabs" role="tablist">
+  <button class="tab on" data-tab="dist" role="tab" aria-selected="true"><b>💰</b>골팟 분배</button>
+  <button class="tab" data-tab="dope" role="tab" aria-selected="false"><b>🧪</b>풀도핑 비용</button>
+  <button class="tab" data-tab="cash" role="tab" aria-selected="false"><b>💱</b>골드 환산</button>
+  <button class="tab" data-tab="spec" role="tab" aria-selected="false"><b>🎯</b>스펙 캡</button>
+</div>
+
+<!-- ============ 1. 골팟 분배 ============ -->
+<section class="panel on" id="panel-dist">
+  <div class="card">
+    <h2>🎯 경매·인원 <span class="sub">골드 단위로 입력</span></h2>
+    <div class="grid g2">
+      <label class="field"><span class="fl">총 경매 금액</span>
+        <div class="unit"><input type="number" id="d-total" value="12500" min="0" step="50" inputmode="numeric"><span class="u">G</span></div>
+      </label>
+      <label class="field"><span class="fl">총 인원 (공장 포함)</span>
+        <div class="unit"><input type="number" id="d-members" value="25" min="1" max="40" step="1" inputmode="numeric"><span class="u">명</span></div>
+      </label>
+      <label class="field"><span class="fl">탱커 수</span>
+        <div class="unit"><input type="number" id="d-tanks" value="3" min="0" max="40" step="1" inputmode="numeric"><span class="u">명</span></div>
+      </label>
+      <label class="field"><span class="fl">힐러 수</span>
+        <div class="unit"><input type="number" id="d-heals" value="5" min="0" max="40" step="1" inputmode="numeric"><span class="u">명</span></div>
+      </label>
+      <label class="field"><span class="fl">경비 차감 (수리비·재료·지원금)</span>
+        <div class="unit"><input type="number" id="d-expense" value="500" min="0" step="50" inputmode="numeric"><span class="u">G</span></div>
+      </label>
+      <label class="field"><span class="fl">공장 몫</span>
+        <div class="row" style="gap:6px;flex-wrap:nowrap">
+          <select id="d-leader-mode" style="width:auto;flex:0 0 auto">
+            <option value="pct" selected>%</option>
+            <option value="fixed">고정 G</option>
+            <option value="none">없음</option>
+          </select>
+          <div class="unit" style="flex:1"><input type="number" id="d-leader-val" value="5" min="0" step="1" inputmode="numeric"><span class="u" id="d-leader-unit">%</span></div>
+        </div>
+      </label>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>⚖️ 탱커·힐러 우대 <span class="sub">비율 또는 고정 골드</span></h2>
+    <p class="desc">우대를 주면 그만큼 딜러 1인 몫이 줄어듭니다. 공대 공지에 미리 적어 두세요.</p>
+    <div class="grid g2">
+      <label class="field"><span class="fl">탱커 우대</span>
+        <div class="row" style="gap:6px;flex-wrap:nowrap">
+          <select id="d-tank-mode" style="width:auto;flex:0 0 auto">
+            <option value="pct" selected>+%</option>
+            <option value="fixed">+고정 G</option>
+            <option value="none">없음</option>
+          </select>
+          <div class="unit" style="flex:1"><input type="number" id="d-tank-val" value="50" min="0" step="5" inputmode="numeric"><span class="u" id="d-tank-unit">%</span></div>
+        </div>
+      </label>
+      <label class="field"><span class="fl">힐러 우대</span>
+        <div class="row" style="gap:6px;flex-wrap:nowrap">
+          <select id="d-heal-mode" style="width:auto;flex:0 0 auto">
+            <option value="pct" selected>+%</option>
+            <option value="fixed">+고정 G</option>
+            <option value="none">없음</option>
+          </select>
+          <div class="unit" style="flex:1"><input type="number" id="d-heal-val" value="20" min="0" step="5" inputmode="numeric"><span class="u" id="d-heal-unit">%</span></div>
+        </div>
+      </label>
+    </div>
+    <div class="warn" id="d-warn" style="display:none"></div>
+  </div>
+
+  <div class="result">
+    <div class="rhead">정산 결과 · 1인당 분배</div>
+    <div class="rgrid" id="d-cards">
+      <div class="rbox hl"><div class="rk">딜러 1인</div><div class="rv" id="d-pay-dealer">0<em>G</em></div><div class="rw" id="d-krw-dealer">약 0원</div></div>
+      <div class="rbox"><div class="rk">탱커 1인</div><div class="rv" id="d-pay-tank">0<em>G</em></div><div class="rw" id="d-krw-tank">약 0원</div></div>
+      <div class="rbox"><div class="rk">힐러 1인</div><div class="rv" id="d-pay-heal">0<em>G</em></div><div class="rw" id="d-krw-heal">약 0원</div></div>
+      <div class="rbox"><div class="rk">분배 풀</div><div class="rv" id="d-pool">0<em>G</em></div><div class="rw" id="d-pool-krw">경비·공장 몫 제외</div></div>
+      <div class="rbox"><div class="rk">공장 몫</div><div class="rv" id="d-leader">0<em>G</em></div><div class="rw" id="d-leader-krw">약 0원</div></div>
+      <div class="rbox"><div class="rk">잔여 (공대비·팁)</div><div class="rv" id="d-remain">0<em>G</em></div><div class="rw" id="d-remain-note">버림 처리 후</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📋 공대창·디스코드에 붙여넣기 <span class="sub">자동 생성</span></h2>
+    <textarea class="copy" id="d-text" readonly aria-label="공대 분배 정산 문구"></textarea>
+    <div class="row" style="margin-top:8px">
+      <button class="btn primary sm" id="d-copy">복사하기</button>
+      <span class="copied" id="d-copied">복사됨 ✓</span>
+    </div>
+    <details class="tip">
+      <summary>숫자가 이상해 보일 때 체크</summary>
+      <ul>
+        <li>총 인원에 공장이 포함돼 있는지 확인하세요. 딜러 수는 <b>총 인원 − 탱커 − 힐러</b>로 자동 계산됩니다.</li>
+        <li>고정 골드 우대는 같은 금액을 탱커·힐러 <b>각자에게</b> 더합니다.</li>
+        <li>경비는 분배 전에 빠지고, 공장 몫 % 는 <b>경비를 뺀 금액</b> 기준입니다.</li>
+        <li>골드는 버림이라 <b>잔여</b>가 몇 십 골드 남을 수 있습니다. 공대비·팁·다음 레이드 이월로 처리하세요.</li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+<!-- ============ 2. 풀도핑 ============ -->
+<section class="panel" id="panel-dope">
+  <div class="card">
+    <h2>🧪 도핑 항목 <span class="sub">서버 경매장 시세로 고쳐 쓰세요</span></h2>
+    <p class="desc">이름·수량·단가를 직접 고치거나 행을 추가/삭제할 수 있습니다. 기본값은 예시 시세입니다.</p>
+    <table class="calc">
+      <thead><tr><th>항목</th><th style="width:74px">수량</th><th style="width:104px">단가(G)</th><th style="width:88px"></th><th style="width:34px"></th></tr></thead>
+      <tbody id="p-tbody"></tbody>
+    </table>
+    <div class="row" style="margin-top:12px">
+      <button class="btn sm" id="p-add">＋ 항목 추가</button>
+      <button class="btn sm ghost" id="p-reset">예시값으로 되돌리기</button>
+    </div>
+    <label class="field" style="margin-top:14px;max-width:230px">
+      <span class="fl">레이드 횟수 (1회분 × n)</span>
+      <div class="unit"><input type="number" id="p-count" value="1" min="1" max="99" step="1" inputmode="numeric"><span class="u">회</span></div>
+    </label>
+  </div>
+
+  <div class="result">
+    <div class="rhead">풀도핑 비용 합계</div>
+    <div class="rgrid">
+      <div class="rbox hl"><div class="rk">1회 도핑 총액</div><div class="rv" id="p-total">0<em>G</em></div><div class="rw" id="p-total-krw">약 0원</div></div>
+      <div class="rbox"><div class="rk"><span id="p-count-rk">1회</span> 기준 합계</div><div class="rv" id="p-total-n">0<em>G</em></div><div class="rw" id="p-total-n-krw">약 0원</div></div>
+      <div class="rbox"><div class="rk">레이드 1회 순이익</div><div class="rv" id="p-net">0<em>G</em></div><div class="rw" id="p-net-krw">분배금 − 도핑비</div></div>
+    </div>
+  </div>
+  <p class="note">순이익은 1번 탭의 <b>딜러 1인 분배금</b>에서 도핑 총액(1회)을 뺀 값입니다. 탱커·힐러는 우대분만큼 더 남습니다.</p>
+  <details class="tip">
+    <summary>도핑비 아끼는 체크리스트</summary>
+    <ul>
+      <li>신규 레이드 오픈 직후 2~3주는 영약·비약 가격이 2배까지 뜁니다. 그 주에만 영약을 빼고 비약으로 대체하는 공대도 많습니다.</li>
+      <li>무기 기름·숫돌은 <b>레이드 1회당 1개</b>로 계산되지만, 죽거나 재도핑이 잦으면 2개를 잡으세요.</li>
+      <li>전투 물약은 진행 시간과 보스 수에 비례합니다. 6보스 기준 4~8개가 보통입니다.</li>
+      <li>물약·음식은 경매장 시세가 싼 날(주중 오전)에 미리 사 두면 1회 30~80골드가 절약됩니다.</li>
+    </ul>
+  </details>
+</section>
+
+<!-- ============ 3. 골드 ↔ 현금 ============ -->
+<section class="panel" id="panel-cash">
+  <div class="card">
+    <h2>💱 판매 수수료 제외 실수령액 <span class="sub">골드 → 원</span></h2>
+    <div class="grid g2">
+      <label class="field"><span class="fl">판매할 골드</span>
+        <div class="unit"><input type="number" id="c-gold" value="10000" min="0" step="100" inputmode="numeric"><span class="u">G</span></div>
+      </label>
+      <label class="field"><span class="fl">수수료</span>
+        <div class="row" style="gap:8px">
+          <div class="seg" id="c-fee-seg">
+            <button data-fee="5" class="on">기본 5%</button>
+            <button data-fee="4">패스 4%</button>
+          </div>
+          <div class="unit" style="max-width:110px"><input type="number" id="c-fee" value="5" min="0" max="50" step="0.1" inputmode="decimal"><span class="u">%</span></div>
+        </div>
+      </label>
+    </div>
+  </div>
+
+  <div class="result">
+    <div class="rhead">실수령 계산</div>
+    <div class="rgrid">
+      <div class="rbox"><div class="rk">판매 총액</div><div class="rv" id="c-gross">0<em>원</em></div><div class="rw" id="c-gross-note">수수료 전</div></div>
+      <div class="rbox"><div class="rk">수수료</div><div class="rv" id="c-feewon">0<em>원</em></div><div class="rw" id="c-fee-note">5%</div></div>
+      <div class="rbox hl"><div class="rk">실수령</div><div class="rv" id="c-net">0<em>원</em></div><div class="rw" id="c-net-note">골드당 0원</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🎯 목표 금액 역산 <span class="sub">원 → 골드</span></h2>
+    <div class="grid g2">
+      <label class="field"><span class="fl">받고 싶은 실수령액</span>
+        <div class="unit"><input type="number" id="c-target" value="100000" min="0" step="1000" inputmode="numeric"><span class="u">원</span></div>
+      </label>
+      <div class="field"><span class="fl">필요한 골드</span>
+        <div style="background:#0f0a05;border:1px solid var(--line2);border-radius:9px;padding:10px 11px">
+          <b id="c-need" style="font-family:Georgia,'Noto Serif KR',serif;font-size:18px;color:var(--gold-strong)">0 G</b>
+          <span style="font-size:11.5px;color:var(--muted)" id="c-need-note">수수료 차감 전 기준</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📊 시세별 실수령표 <span class="sub">현재 시세·수수료 기준</span></h2>
+    <table class="calc" id="c-table">
+      <thead><tr><th>골드</th><th style="text-align:right">총액</th><th style="text-align:right">수수료</th><th style="text-align:right">실수령</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <div class="warn">골드를 현금으로 사고파는 행위는 게임 이용약관에서 금지되며 계정 제재·영구 정지로 이어질 수 있습니다. 이 계산기는 시세·수수료 감각과 계정 간 정산 금액을 확인하는 참고용입니다. 실제 수수료율과 거래 가능 여부는 이용하는 경로의 안내를 따르세요.</div>
+</section>
+
+<!-- ============ 4. 전투 스펙 캡 ============ -->
+<section class="panel" id="panel-spec">
+  <div class="card">
+    <h2>🎯 역할 선택 <span class="sub">레벨 60 · 보스(63) 기준</span></h2>
+    <div class="seg" id="s-role">
+      <button data-role="melee" class="on">근접 (쌍수·양손)</button>
+      <button data-role="ranged">원거리</button>
+      <button data-role="caster">캐스터</button>
+      <button data-role="tank">탱커</button>
+    </div>
+    <p class="desc" style="margin-top:12px">레이드 보스는 63레벨(방어도 315)입니다. 장비·특성에서 오는 적중 %를 그대로 넣으면 필요 캡 대비 부족분·초과분을 바로 보여 줍니다.</p>
+  </div>
+
+  <!-- 근접 -->
+  <div class="card s-block" id="s-melee-block">
+    <h2>⚔️ 무기숙련·적중 <span class="sub">특수공격 캡</span></h2>
+    <div class="grid g2">
+      <label class="field"><span class="fl">종족 무기숙련 보너스</span>
+        <select id="s-race">
+          <option value="0">없음 (+0)</option>
+          <option value="5">인간 – 도검·둔기 (+5)</option>
+          <option value="5">오크 – 도끼 (+5)</option>
+          <option value="5">드워프 – 총 (+5)</option>
+          <option value="5">트롤 – 활·투창 (+5)</option>
+          <option value="2">기타 – 장신구/세트 (+2)</option>
+        </select>
+      </label>
+      <label class="field"><span class="fl">장비 무기숙련 추가</span>
+        <div class="unit"><input type="number" id="s-wsgear" value="0" min="0" max="20" step="1" inputmode="numeric"><span class="u">+</span></div>
+      </label>
+      <label class="field"><span class="fl">장비·특성 적중</span>
+        <div class="unit"><input type="number" id="s-melee-hit" value="6" min="0" max="30" step="0.5" inputmode="decimal"><span class="u">%</span></div>
+      </label>
+      <label class="field"><span class="fl">숙련 (Expertise)</span>
+        <div class="unit"><input type="number" id="s-exp" value="0" min="0" max="60" step="1" inputmode="numeric"><span class="u">점</span></div>
+      </label>
+    </div>
+    <p class="note" id="s-wsnote">무기숙련 305 → 특수공격 미스 6%</p>
+  </div>
+
+  <!-- 원거리 -->
+  <div class="card s-block" id="s-ranged-block" style="display:none">
+    <h2>🏹 원거리 무기숙련·적중</h2>
+    <div class="grid g2">
+      <label class="field"><span class="fl">종족 무기숙련 보너스</span>
+        <select id="s-race-r">
+          <option value="0">없음 (+0)</option>
+          <option value="5">드워프 – 총 (+5)</option>
+          <option value="5">트롤 – 활·투창 (+5)</option>
+        </select>
+      </label>
+      <label class="field"><span class="fl">장비·특성 적중</span>
+        <div class="unit"><input type="number" id="s-ranged-hit" value="6" min="0" max="30" step="0.5" inputmode="decimal"><span class="u">%</span></div>
+      </label>
+    </div>
+    <p class="note" id="s-wsnote-r">무기숙련 305 → 미스 6%</p>
+  </div>
+
+  <!-- 캐스터 -->
+  <div class="card s-block" id="s-caster-block" style="display:none">
+    <h2>🔮 주문 적중</h2>
+    <div class="grid g2">
+      <label class="field"><span class="fl">장비·특성 주문 적중</span>
+        <div class="unit"><input type="number" id="s-caster-hit" value="0" min="0" max="30" step="0.5" inputmode="decimal"><span class="u">%</span></div>
+      </label>
+    </div>
+    <p class="note">정밀함·억제 같은 적중 특성도 여기에 합쳐 넣으세요. 63레벨 보스 상대 주문 미스는 16%입니다(저항과는 별개).</p>
+  </div>
+
+  <!-- 탱커 -->
+  <div class="card s-block" id="s-tank-block" style="display:none">
+    <h2>🛡️ 방어숙련</h2>
+    <div class="grid g2">
+      <label class="field"><span class="fl">방어숙련 (장비 포함)</span>
+        <div class="unit"><input type="number" id="s-tank-def" value="400" min="0" max="600" step="1" inputmode="numeric"><span class="u">점</span></div>
+      </label>
+      <label class="field"><span class="fl">탱커 적중 (참고)</span>
+        <div class="unit"><input type="number" id="s-tank-hit" value="9" min="0" max="30" step="0.5" inputmode="decimal"><span class="u">%</span></div>
+      </label>
+    </div>
+    <p class="note">방어숙련 1당 치명타 확률 0.04% 감소. 440에서 보스 치명타 면역이 되고, 강타(크러싱)는 방어숙련이 아니라 방패 막기로 막아야 합니다.</p>
+  </div>
+
+  <div class="result">
+    <div class="rhead" id="s-rhead">캡 대비 판정</div>
+    <div class="rgrid">
+      <div class="rbox"><div class="rk" id="s-need-k">필요 캡</div><div class="rv" id="s-need">0</div><div class="rw" id="s-need-note">보스 63 기준</div></div>
+      <div class="rbox"><div class="rk">보유</div><div class="rv" id="s-have">0</div><div class="rw" id="s-have-note">장비·특성 합</div></div>
+      <div class="rbox hl"><div class="rk">부족 / 초과</div><div class="rv" id="s-gap">0</div><div class="rw" id="s-gap-note">&nbsp;</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📐 세부 수치</h2>
+    <table class="calc" id="s-detail"><tbody></tbody></table>
+  </div>
+
+  <div class="card" id="s-ws-card">
+    <h2>📊 무기숙련별 필요 적중 <span class="sub">보스(방어도 315) 기준</span></h2>
+    <table class="calc" id="s-ws-table">
+      <thead><tr><th>무기숙련</th><th>특수공격 미스</th><th>필요 적중</th><th style="text-align:right">쌍수 평타</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p class="note">표 안의 값은 표준 캡 표 기준입니다. 무기숙련 300→305에서 3%가 줄어드는 것이 가장 큰 구간이라, 종족 보너스가 있는 무기를 쓰면 장비 적중을 크게 아낄 수 있습니다.</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<div class="card faq">
+  <h2>❓ 자주 묻는 질문</h2>
+  <h3>골팟 분배금은 어떻게 계산하나요?</h3>
+  <p>총 경매 금액에서 경비와 공장 몫을 뺀 <b>분배 풀</b>을, 탱커·힐러 우대를 반영한 <b>가중치 합</b>(탱커 수×가중치 + 힐러 수×가중치 + 딜러 수)으로 나눠 1단위 몫을 구하고, 여기에 직군별 가중치를 곱합니다. 위 기본 예시(12,500G·25인·경비 500G·공장 5%·탱 +50%·힐 +20%)에서는 분배 풀 11,400G가 탱커 619G·힐러 495G·딜러 413G로 나뉩니다.</p>
+  <h3>탱커·힐러 우대는 몇 %가 적당한가요?</h3>
+  <p>탱커 30~100%, 힐러 10~30%가 흔하고 힐러를 딜러와 같게 두는 공대도 많습니다. 우대를 올리면 딜러 몫이 그만큼 줄어드니, 계산기로 먼저 확인하고 공대 공지에 명시하세요.</p>
+  <h3>풀도핑 비용은 보통 얼마인가요?</h3>
+  <p>영약·비약·음식·무기 기름/숫돌·물약까지 넣으면 1회 250~700골드 선이지만 서버 시세와 레이드 오픈 시기에 따라 크게 달라집니다. 항목별 시세를 직접 넣어 계산하세요.</p>
+  <h3>무기숙련 300과 305는 적중 캡이 얼마나 차이 나나요?</h3>
+  <p>63레벨 보스를 상대로 무기숙련 300이면 특수공격 미스가 <b>9%</b>, 305면 <b>6%</b>입니다. 310이면 5.5%, 315면 5%까지 내려갑니다. 쌍수 평타(흰색)는 여기에 19%가 더 붙어 300일 때 28%가 필요하므로, 특수공격 캡과 평타 캡은 따로 보셔야 합니다. 종족 보너스가 있는 무기(인간 도검·둔기, 오크 도끼 등)를 쓰면 장비 적중을 3% 아낄 수 있습니다.</p>
+  <h3>탱커 방어숙련은 얼마가 필요할까요?</h3>
+  <p>보스 치명타 5.6%를 없애려면 <b>방어숙련 440</b>입니다(1당 0.04% 감소). 강타(크러싱 15%)는 방어숙련으로 줄지 않으니 방패 막기·생존기로 대응해야 합니다.</p>
+  <h3>클래식과 포에버(시대) 모두 쓸 수 있나요?</h3>
+  <p>네. 분배 계산은 서버와 무관하고, 도핑 항목은 직접 추가·수정할 수 있어 확장팩별 소모품을 그대로 넣을 수 있습니다. 골드 시세만 서버에 맞게 입력하면 됩니다.</p>
+</div>
+
+<footer class="foot">
+  <div>⚔️ 와우 골팟·스펙 캡 계산기 · 클래식 · 포에버(시대) 겸용 · 로그인·광고 없이 무료</div>
+  <div>같이 쓰면 좋은 도구: <a href="https://looda0608-art.github.io/ssalmuk-calc/">MMORPG 쌀먹 순수익 계산기</a> · <a href="https://looda0608-art.github.io/d2r-calc/">디아2 프레임·룬 계산기</a> · <a href="https://looda0608-art.github.io/">계산기 모음</a></div>
+  <div style="margin-top:6px;opacity:.75">시세·수수료 기본값은 예시이며 실제 서버·거래 경로에 따라 다릅니다. 계산 결과는 참고용입니다.</div>
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var nf = function(n){ return (Math.round(n)||0).toLocaleString('ko-KR'); };
+  function n(id){ var v = parseFloat(($(id)||{}).value); return isFinite(v) ? v : 0; }
+  function clamp(v,a,b){ return Math.min(b, Math.max(a,v)); }
+  function rate(){ return n('rate') > 0 ? n('rate') : 0; }
+  function goldToKrw(g){ return g * rate() / 10000; }
+  function wonTxt(w){ return '약 ' + nf(w) + '원'; }
+
+  /* ---------- 탭 ---------- */
+  var tabs = document.querySelectorAll('.tab');
+  Array.prototype.forEach.call(tabs, function(t){
+    t.addEventListener('click', function(){
+      Array.prototype.forEach.call(tabs, function(x){ x.classList.remove('on'); x.setAttribute('aria-selected','false'); });
+      t.classList.add('on'); t.setAttribute('aria-selected','true');
+      var name = t.getAttribute('data-tab');
+      Array.prototype.forEach.call(document.querySelectorAll('.panel'), function(p){ p.classList.remove('on'); });
+      $('panel-' + name).classList.add('on');
+      if (name === 'dope') calcDope();
+      if (name === 'cash') calcCash();
+      if (name === 'spec') calcSpec();
+      if (window.gtag) gtag('event', 'tab_view', { tab_name: name });
+    });
+  });
+
+  /* ---------- 1. 골팟 분배 ---------- */
+  var lastDist = { dealer:0, tank:0, heal:0, pool:0, leader:0, members:0, dealers:0, tanks:0, heals:0, remain:0, total:0, expense:0 };
+
+  function calcDist(){
+    var total = Math.max(0, n('d-total'));
+    var members = Math.max(1, Math.floor(n('d-members')));
+    var tanks = clamp(Math.floor(n('d-tanks')), 0, members);
+    var heals = clamp(Math.floor(n('d-heals')), 0, members - tanks);
+    var dealers = Math.max(0, members - tanks - heals);
+    var expense = Math.max(0, n('d-expense'));
+
+    var pool0 = Math.max(0, total - expense);
+
+    var lm = $('d-leader-mode').value, lv = Math.max(0, n('d-leader-val'));
+    var leader = lm === 'pct' ? pool0 * lv / 100 : (lm === 'fixed' ? lv : 0);
+    leader = clamp(leader, 0, pool0);
+    var pool = pool0 - leader;
+
+    var tm = $('d-tank-mode').value, tv = Math.max(0, n('d-tank-val'));
+    var hm = $('d-heal-mode').value, hv = Math.max(0, n('d-heal-val'));
+    var tankFixed = tm === 'fixed' ? tv : 0;
+    var healFixed = hm === 'fixed' ? hv : 0;
+    var wT = tm === 'pct' ? 1 + tv/100 : 1;
+    var wH = hm === 'pct' ? 1 + hv/100 : 1;
+
+    var extras = tanks*tankFixed + heals*healFixed;
+    var scale = 1;
+    if (extras > pool && extras > 0){ scale = pool / extras; extras = pool; }
+    var pool2 = Math.max(0, pool - extras);
+
+    var units = tanks*wT + heals*wH + dealers*1;
+    var unit = units > 0 ? pool2 / units : 0;
+
+    var tankPay = unit*wT + tankFixed*scale;
+    var healPay = unit*wH + healFixed*scale;
+    var dealerPay = unit;
+
+    var pt = Math.floor(tankPay), ph = Math.floor(healPay), pd = Math.floor(dealerPay);
+    var distributed = pt*tanks + ph*heals + pd*dealers;
+    var remain = Math.max(0, (pool - 0) - distributed);
+
+    lastDist = { dealer:pd, tank:pt, heal:ph, pool:pool, leader:leader, members:members,
+                 dealers:dealers, tanks:tanks, heals:heals, remain:remain, total:total, expense:expense };
+
+    $('d-pay-dealer').innerHTML = nf(pd) + '<em>G</em>';
+    $('d-pay-tank').innerHTML = nf(pt) + '<em>G</em>';
+    $('d-pay-heal').innerHTML = nf(ph) + '<em>G</em>';
+    $('d-krw-dealer').textContent = wonTxt(goldToKrw(pd));
+    $('d-krw-tank').textContent = wonTxt(goldToKrw(pt));
+    $('d-krw-heal').textContent = wonTxt(goldToKrw(ph));
+    $('d-pool').innerHTML = nf(pool) + '<em>G</em>';
+    $('d-pool-krw').textContent = '총 ' + nf(total) + 'G − 경비 ' + nf(expense) + 'G − 공장 ' + nf(leader) + 'G';
+    $('d-leader').innerHTML = nf(leader) + '<em>G</em>';
+    $('d-leader-krw').textContent = wonTxt(goldToKrw(leader));
+    $('d-remain').innerHTML = nf(remain) + '<em>G</em>';
+    $('d-remain-note').textContent = '인원 ' + members + '명 (탱' + tanks + '·힐' + heals + '·딜' + dealers + ')';
+
+    $('d-leader-unit').textContent = lm === 'pct' ? '%' : (lm === 'fixed' ? 'G' : '');
+    $('d-tank-unit').textContent = tm === 'pct' ? '%' : (tm === 'fixed' ? 'G' : '');
+    $('d-heal-unit').textContent = hm === 'pct' ? '%' : (hm === 'fixed' ? 'G' : '');
+
+    /* 경고 */
+    var w = $('d-warn');
+    var msgs = [];
+    if (dealers === 0) msgs.push('딜러가 0명입니다. 총 인원·탱커·힐러 수를 확인하세요.');
+    if (n('d-tanks') + n('d-heals') > n('d-members')) msgs.push('탱커+힐러 수가 총 인원보다 많아 자동으로 줄였습니다.');
+    if (extras > 0 && pool > 0 && extras >= pool) msgs.push('우대 금액이 분배 풀을 넘어 우대가 비율대로 줄었습니다.');
+    if (expense > total) msgs.push('경비가 경매 총액보다 큽니다. 분배금이 0이 됩니다.');
+    if (lv > 50 && lm === 'pct') msgs.push('공장 몫이 50%를 넘습니다. 정말 의도한 값인지 확인하세요.');
+    if (msgs.length){ w.style.display = 'block'; w.textContent = '⚠ ' + msgs.join(' '); }
+    else { w.style.display = 'none'; }
+
+    /* 복붙 문구 */
+    var lines = [];
+    lines.push('[골팟 분배 정산]');
+    lines.push('총 경매 ' + nf(total) + 'G · 경비 ' + nf(expense) + 'G' + (leader > 0 ? ' · 공장 몫 ' + nf(leader) + 'G' : ''));
+    lines.push('분배 풀 ' + nf(pool) + 'G · ' + members + '명 (탱' + tanks + '/힐' + heals + '/딜' + dealers + ')');
+    lines.push('· 탱커 1인 : ' + nf(pt) + 'G (x' + tanks + ')');
+    lines.push('· 힐러 1인 : ' + nf(ph) + 'G (x' + heals + ')');
+    lines.push('· 딜러 1인 : ' + nf(pd) + 'G (x' + dealers + ')');
+    if (remain > 0) lines.push('· 잔여 : ' + nf(remain) + 'G (공대비)');
+    if (rate() > 0) lines.push('※ 골드 시세 1만G=' + nf(rate()) + '원 기준 딜러 ' + nf(goldToKrw(pd)) + '원');
+    lines.push('수고하셨습니다!');
+    $('d-text').value = lines.join('\n');
+
+    calcDopaNet();
+  }
+
+  /* ---------- 2. 풀도핑 ---------- */
+  var PRESET = [
+    { name:'영약 (주 스탯)', qty:1, price:250 },
+    { name:'비약 1 (공격)',  qty:1, price:18 },
+    { name:'비약 2 (보조)',  qty:1, price:15 },
+    { name:'음식 (스탯)',    qty:1, price:12 },
+    { name:'무기 기름 / 숫돌', qty:1, price:25 },
+    { name:'전투 물약',      qty:5, price:6 },
+    { name:'마나 물약',      qty:3, price:5 }
+  ];
+
+  function addRow(item){
+    var tr = document.createElement('tr');
+    var it = item || { name:'', qty:1, price:0 };
+    tr.innerHTML =
+      '<td><input type="text" class="p-name" value="' + String(it.name).replace(/"/g,'&quot;') + '" aria-label="도핑 항목 이름"></td>' +
+      '<td><input type="number" class="p-qty" value="' + it.qty + '" min="0" step="1" inputmode="numeric" aria-label="수량"></td>' +
+      '<td><input type="number" class="p-price" value="' + it.price + '" min="0" step="1" inputmode="numeric" aria-label="단가 골드"></td>' +
+      '<td class="amt">0 G</td>' +
+      '<td class="del"><button type="button" aria-label="행 삭제">×</button></td>';
+    $('p-tbody').appendChild(tr);
+    var q = tr.querySelector('.p-qty'), p = tr.querySelector('.p-price');
+    q.addEventListener('input', calcDope);
+    p.addEventListener('input', calcDope);
+    tr.querySelector('.del button').addEventListener('click', function(){
+      tr.parentNode.removeChild(tr); calcDope();
+    });
+    return tr;
+  }
+
+  function renderPreset(){
+    $('p-tbody').innerHTML = '';
+    PRESET.forEach(function(it){ addRow(it); });
+    calcDope();
+  }
+
+  function calcDope(){
+    var rows = $('p-tbody').querySelectorAll('tr');
+    var total = 0;
+    Array.prototype.forEach.call(rows, function(tr){
+      var q = parseFloat(tr.querySelector('.p-qty').value) || 0;
+      var p = parseFloat(tr.querySelector('.p-price').value) || 0;
+      var sub = q * p;
+      total += sub;
+      tr.querySelector('.amt').textContent = nf(sub) + ' G';
+    });
+    var count = Math.max(1, Math.floor(n('p-count')) || 1);
+    $('p-total').innerHTML = nf(total) + '<em>G</em>';
+    $('p-total-krw').textContent = wonTxt(goldToKrw(total));
+    $('p-total-n').innerHTML = nf(total * count) + '<em>G</em>';
+    $('p-total-n-krw').textContent = wonTxt(goldToKrw(total * count));
+    $('p-count-rk').textContent = count + '회';
+    calcDopaNet();
+  }
+
+  function calcDopaNet(){
+    var rows = $('p-tbody').querySelectorAll('tr');
+    var total = 0;
+    Array.prototype.forEach.call(rows, function(tr){
+      total += (parseFloat(tr.querySelector('.p-qty').value) || 0) * (parseFloat(tr.querySelector('.p-price').value) || 0);
+    });
+    var net = (lastDist.dealer || 0) - total;
+    var el = $('p-net'), el2 = $('p-net-krw');
+    if (!el) return;
+    el.innerHTML = nf(net) + '<em>G</em>';
+    el.style.color = net >= 0 ? '' : 'var(--red)';
+    if (lastDist.dealer > 0){
+      el2.textContent = (net >= 0 ? '흑자 · ' : '적자 · ') + '약 ' + nf(Math.abs(goldToKrw(net))) + '원';
+    } else {
+      el2.textContent = '1번 탭에서 분배금을 먼저 계산하세요';
+    }
+  }
+
+  /* ---------- 3. 골드 ↔ 현금 ---------- */
+  function calcCash(){
+    var gold = Math.max(0, n('c-gold'));
+    var feePct = clamp(n('c-fee'), 0, 100);
+    var r = rate();
+    var gross = gold * r / 10000;
+    var fee = gross * feePct / 100;
+    var net = gross - fee;
+
+    $('c-gross').innerHTML = nf(gross) + '<em>원</em>';
+    $('c-gross-note').textContent = nf(gold) + 'G × ' + nf(r) + '원/1만G';
+    $('c-feewon').innerHTML = nf(fee) + '<em>원</em>';
+    $('c-fee-note').textContent = feePct + '% 차감';
+    $('c-net').innerHTML = nf(net) + '<em>원</em>';
+    $('c-net-note').textContent = gold > 0 ? '골드당 ' + (net/gold).toFixed(2) + '원' : '골드당 0원';
+
+    var target = Math.max(0, n('c-target'));
+    var need = (r > 0 && feePct < 100) ? (target / (1 - feePct/100)) / r * 10000 : 0;
+    $('c-need').textContent = nf(need) + ' G';
+    $('c-need-note').textContent = feePct + '% 수수료 차감 후 ' + nf(target) + '원 수령 기준';
+
+    var tbody = $('c-table').querySelector('tbody');
+    var steps = [10000, 30000, 50000, 100000, 300000, 500000];
+    var html = '';
+    steps.forEach(function(g){
+      var gr = g * r / 10000, f = gr * feePct / 100;
+      html += '<tr><td style="font-weight:700">' + nf(g) + ' G</td>' +
+              '<td style="text-align:right">' + nf(gr) + '원</td>' +
+              '<td style="text-align:right;color:var(--muted)">-' + nf(f) + '원</td>' +
+              '<td class="amt">' + nf(gr - f) + '원</td></tr>';
+    });
+    tbody.innerHTML = html;
+  }
+
+  /* ---------- 4. 전투 스펙 캡 ---------- */
+  var specRole = 'melee';
+
+  function meleeMiss(ws){
+    var d = 315 - ws;               // 보스 방어도 315
+    if (d <= 0) return 5;
+    if (d <= 10) return 5 + 0.1 * d;              // 305 -> 6%, 310 -> 5.5%
+    return 5 + 1 + 0.6 * (d - 10);                // 300 -> 9%
+  }
+
+  function setCards(needTxt, needNote, haveTxt, haveNote, gap, unit){
+    $('s-need').textContent = needTxt;
+    $('s-need-note').textContent = needNote;
+    $('s-have').textContent = haveTxt;
+    $('s-have-note').textContent = haveNote;
+    var g = $('s-gap');
+    if (Math.abs(gap) < 0.001){
+      g.textContent = '캡 달성';
+      g.style.color = 'var(--green)';
+      $('s-gap-note').textContent = '초과 없음 · 딜 손실 없음';
+    } else if (gap < 0){
+      g.textContent = '−' + Math.abs(gap).toFixed(1) + unit;
+      g.style.color = 'var(--red)';
+      $('s-gap-note').textContent = '부족 · 이만큼 더 필요합니다';
+    } else {
+      g.textContent = '+' + gap.toFixed(1) + unit;
+      g.style.color = 'var(--green)';
+      $('s-gap-note').textContent = '초과 · 낭비 구간';
+    }
+  }
+
+  function detailRows(rows){
+    var html = '';
+    rows.forEach(function(r){
+      html += '<tr><td style="color:var(--muted);font-size:12.5px">' + r[0] +
+              '</td><td class="amt">' + r[1] + '</td></tr>';
+    });
+    $('s-detail').querySelector('tbody').innerHTML = html;
+  }
+
+  function renderWsTable(ws){
+    var tbody = $('s-ws-table').querySelector('tbody');
+    var html = '';
+    [290,295,300,305,310,315].forEach(function(v){
+      var m = meleeMiss(v);
+      var on = (v === ws);
+      html += '<tr' + (on ? ' style="background:rgba(217,180,90,.10)"' : '') + '>' +
+        '<td style="font-weight:700">' + v + (on ? ' ←' : '') + '</td>' +
+        '<td>' + m.toFixed(1) + '%</td>' +
+        '<td>' + m.toFixed(1) + '%</td>' +
+        '<td class="amt">' + (m + 19).toFixed(1) + '%</td></tr>';
+    });
+    tbody.innerHTML = html;
+  }
+
+  function calcSpec(){
+    var role = specRole;
+    Array.prototype.forEach.call(document.querySelectorAll('.s-block'), function(b){ b.style.display = 'none'; });
+    $('s-' + role + '-block').style.display = '';
+    $('s-ws-card').style.display = (role === 'melee' || role === 'ranged') ? '' : 'none';
+
+    if (role === 'melee'){
+      var ws = 300 + n('s-race') + n('s-wsgear');
+      var miss = meleeMiss(ws);
+      var have = n('s-melee-hit');
+      var exp = n('s-exp');
+      var expCap = 26;
+      $('s-rhead').textContent = '근접 특수공격(노란색) 적중 판정';
+      $('s-need-k').textContent = '필요 적중';
+      setCards(miss.toFixed(1) + '%', '무기숙련 ' + ws + ' 기준', have.toFixed(1) + '%', '장비·특성 적중', have - miss, '%');
+      $('s-wsnote').textContent = '무기숙련 ' + ws + ' → 특수공격 미스 ' + miss.toFixed(1) + '% · 쌍수 평타 ' + (miss + 19).toFixed(1) + '%';
+      detailRows([
+        ['무기숙련', ws + ' (기본 300 + 보너스 ' + (ws - 300) + ')'],
+        ['특수공격(노란색) 미스', miss.toFixed(1) + '%'],
+        ['쌍수 평타(흰색) 미스', (miss + 19).toFixed(1) + '%'],
+        ['보유 적중 대비 평타 부족분', (have - (miss + 19) > 0 ? '없음' : Math.abs(have - (miss + 19)).toFixed(1) + '% 부족')],
+        ['숙련 캡 (보스 회피 ' + '6.5% 상쇄)', expCap + '점'],
+        ['보유 숙련 ' + exp + '점 판정', exp >= expCap ? '캡 달성' : (expCap - exp) + '점 부족']
+      ]);
+      renderWsTable(ws);
+    } else if (role === 'ranged'){
+      var wsr = 300 + n('s-race-r');
+      var missr = meleeMiss(wsr);
+      var haver = n('s-ranged-hit');
+      $('s-rhead').textContent = '원거리 적중 판정';
+      $('s-need-k').textContent = '필요 적중';
+      setCards(missr.toFixed(1) + '%', '무기숙련 ' + wsr + ' 기준', haver.toFixed(1) + '%', '장비·특성 적중', haver - missr, '%');
+      $('s-wsnote-r').textContent = '무기숙련 ' + wsr + ' → 미스 ' + missr.toFixed(1) + '%';
+      detailRows([
+        ['무기숙련', wsr + ' (기본 300 + 보너스 ' + (wsr - 300) + ')'],
+        ['원거리 미스', missr.toFixed(1) + '%'],
+        ['보유 적중', haver.toFixed(1) + '%'],
+        ['숙련은 원거리에 적용되지 않음', '—']
+      ]);
+      renderWsTable(wsr);
+    } else if (role === 'caster'){
+      var havec = n('s-caster-hit');
+      var needc = 16;
+      $('s-rhead').textContent = '주문 적중 판정 (보스 63)';
+      $('s-need-k').textContent = '필요 주문 적중';
+      setCards(needc + '%', '보스 상대 주문 미스 16%', havec.toFixed(1) + '%', '장비·특성 적중', havec - needc, '%');
+      detailRows([
+        ['보스 상대 주문 미스', '16%'],
+        ['보유 적중', havec.toFixed(1) + '%'],
+        ['남은 미스', Math.max(0, needc - havec).toFixed(1) + '%'],
+        ['비고', '저항은 적중과 별개 (관통 필요)']
+      ]);
+    } else {
+      var def = n('s-tank-def');
+      var need = 440;
+      var crit = Math.max(0, 5.6 - (def - 300) * 0.04);
+      var tankHit = n('s-tank-hit');
+      $('s-rhead').textContent = '탱커 방어숙련 판정';
+      $('s-need-k').textContent = '필요 방어숙련';
+      setCards(need + '점', '치명타 면역 기준', def + '점', '장비 포함', def - need, '점');
+      detailRows([
+        ['보유 방어숙련', def + '점'],
+        ['보스 치명타 확률', crit.toFixed(2) + '%'],
+        ['치명타 면역까지', (crit > 0 ? (need - def) + '점 부족' : '달성 (440 이상)')],
+        ['방어숙련 1당 감소', '치명타 0.04% · 회피·무막 소폭'],
+        ['강타(크러싱) 확률', '방어숙련으로 감소하지 않음 (15%)'],
+        ['탱커 적중 ' + tankHit + '%', tankHit >= 9 ? '특수공격 캡 충족' : '위협 생성 시 미스 발생 (9% 캡)']
+      ]);
+    }
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('#s-role button'), function(b){
+    b.addEventListener('click', function(){
+      Array.prototype.forEach.call(document.querySelectorAll('#s-role button'), function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      specRole = b.getAttribute('data-role');
+      calcSpec();
+      if (window.gtag) gtag('event', 'spec_role', { role: specRole });
+    });
+  });
+  ['s-race','s-wsgear','s-melee-hit','s-exp','s-race-r','s-ranged-hit','s-caster-hit','s-tank-def','s-tank-hit'].forEach(function(id){
+    $(id).addEventListener('input', calcSpec);
+    $(id).addEventListener('change', calcSpec);
+  });
+
+  /* ---------- 이벤트 연결 ---------- */
+  var distIds = ['d-total','d-members','d-tanks','d-heals','d-expense','d-leader-val','d-tank-val','d-heal-val'];
+  distIds.forEach(function(id){ $(id).addEventListener('input', calcDist); });
+  ['d-leader-mode','d-tank-mode','d-heal-mode'].forEach(function(id){ $(id).addEventListener('change', calcDist); });
+
+  Array.prototype.forEach.call(document.querySelectorAll('#c-fee-seg button'), function(b){
+    b.addEventListener('click', function(){
+      Array.prototype.forEach.call(document.querySelectorAll('#c-fee-seg button'), function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      $('c-fee').value = b.getAttribute('data-fee');
+      calcCash();
+    });
+  });
+  ['c-gold','c-fee','c-target'].forEach(function(id){ $(id).addEventListener('input', calcCash); });
+
+  $('rate').addEventListener('input', function(){ calcDist(); calcDope(); calcCash(); });
+
+  $('p-add').addEventListener('click', function(){ addRow(); });
+  $('p-reset').addEventListener('click', renderPreset);
+  $('p-count').addEventListener('input', calcDope);
+
+  $('d-copy').addEventListener('click', function(){
+    var ta = $('d-text');
+    var done = function(){
+      var c = $('d-copied'); c.classList.add('show');
+      setTimeout(function(){ c.classList.remove('show'); }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(ta.value).then(done, function(){ ta.select(); document.execCommand('copy'); done(); });
+    } else {
+      ta.select(); document.execCommand('copy'); done();
+    }
+    if (window.gtag) gtag('event', 'copy_dist_text');
+  });
+
+  renderPreset();
+  calcDist();
+  calcCash();
+  calcSpec();
+})();
+</script>
+</body>
+</html>
