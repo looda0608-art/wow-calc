@@ -57,7 +57,7 @@
         {
           "@type": "Question",
           "name": "골팟 분배금은 어떻게 계산하나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "먼저 총 경매 금액에서 경비(수리비·도핑 지원·재료)와 공장 몫을 뺀 분배 풀을 구합니다. 다음으로 탱커·힐러 우대를 반영한 가중치 합(탱커 수×가중치 + 힐러 수×가중치 + 딜러 수)으로 나누면 1단위 몫이 나오고, 여기에 각 직군 가중치를 곱한 값이 1인당 분배 골드입니다. 예를 들어 25인 공대에서 12,500골드, 경비 500골드, 공장 몫 5%, 탱커 +50%·힐러 +20% 우대라면 분배 풀 11,400골드가 탱커 619골드·힐러 495골드·딜러 413골드로 나뉩니다." }
+          "acceptedAnswer": { "@type": "Answer", "text": "먼저 총 경매 금액에서 경비(수리비·도핑 지원·재료)와 공장 몫을 뺀 분배 풀을 구합니다. 다음으로 탱커·힐러 우대를 반영한 가중치 합(탱커 수×가중치 + 힐러 수×가중치 + 딜러 수)으로 나누면 1단위 몫이 나오고, 여기에 각 직군 가중치를 곱한 값이 1인당 분배 골드입니다. 예를 들어 25인 공대에서 12,500골드, 경비 500골드, 공장 몫 5%, 탱커 +50%·힐러 +20% 우대라면 분배 풀 11,400골드가 탱커 621골드·힐러 497골드·딜러 414골드로 나뉩니다." }
         },
         {
           "@type": "Question",
@@ -77,7 +77,7 @@
         {
           "@type": "Question",
           "name": "무기숙련 300과 305는 적중 캡이 얼마나 차이 나나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "63레벨 레이드 보스를 상대로 무기숙련 300이면 특수공격(노란색) 미스가 9%라 적중 9%가 필요하고, 305면 미스가 6%로 줄어 적중 6%만 맞추면 됩니다. 무기숙련 310이면 5.5%, 315면 5%까지 내려갑니다. 쌍수 평타(흰색)는 여기에 19%가 더 붙어 300일 때 28%가 필요하므로, 특수공격 캡과 평타 캡은 따로 보셔야 합니다." }
+          "acceptedAnswer": { "@type": "Answer", "text": "63레벨 레이드 보스(방어도 315)를 상대로 무기숙련 300이면 미스 확률은 8%지만, 1.12에 방어도 차이가 10을 넘으면 적중 1%를 무시하는 코드가 있어 실제 캡은 9%입니다. 무기숙련 305면 차이가 10 이하로 내려가 무시 코드가 사라지고 캡이 6%로 떨어집니다. 310이면 5.5%, 315면 5%입니다. 쌍수 평타(흰색)는 여기에 19%가 더 붙어 300일 때 28%가 필요합니다." }
         },
         {
           "@type": "Question",
@@ -576,7 +576,7 @@ footer.foot a{color:var(--gold-dim);text-decoration:none;border-bottom:1px dotte
       <thead><tr><th>무기숙련</th><th>특수공격 미스</th><th>필요 적중</th><th style="text-align:right">쌍수 평타</th></tr></thead>
       <tbody></tbody>
     </table>
-    <p class="note">표 안의 값은 표준 캡 표 기준입니다. 무기숙련 300→305에서 3%가 줄어드는 것이 가장 큰 구간이라, 종족 보너스가 있는 무기를 쓰면 장비 적중을 크게 아낄 수 있습니다.</p>
+    <p class="note">표 안의 값은 블리자드가 확인한 클래식 규칙(미스 = 5% + 차이×0.1~0.2%, 쌍수는 +19%, 적중 무시 1%)을 따른 것입니다. 무기숙련 300→305에서 캡이 3% 줄어드는 것이 가장 큰 구간입니다.</p>
   </div>
 </section>
 
@@ -584,13 +584,13 @@ footer.foot a{color:var(--gold-dim);text-decoration:none;border-bottom:1px dotte
 <div class="card faq">
   <h2>❓ 자주 묻는 질문</h2>
   <h3>골팟 분배금은 어떻게 계산하나요?</h3>
-  <p>총 경매 금액에서 경비와 공장 몫을 뺀 <b>분배 풀</b>을, 탱커·힐러 우대를 반영한 <b>가중치 합</b>(탱커 수×가중치 + 힐러 수×가중치 + 딜러 수)으로 나눠 1단위 몫을 구하고, 여기에 직군별 가중치를 곱합니다. 위 기본 예시(12,500G·25인·경비 500G·공장 5%·탱 +50%·힐 +20%)에서는 분배 풀 11,400G가 탱커 619G·힐러 495G·딜러 413G로 나뉩니다.</p>
+  <p>총 경매 금액에서 경비와 공장 몫을 뺀 <b>분배 풀</b>을, 탱커·힐러 우대를 반영한 <b>가중치 합</b>(탱커 수×가중치 + 힐러 수×가중치 + 딜러 수)으로 나눠 1단위 몫을 구하고, 여기에 직군별 가중치를 곱합니다. 위 기본 예시(12,500G·25인·경비 500G·공장 5%·탱 +50%·힐 +20%)에서는 분배 풀 11,400G가 탱커 621G·힐러 497G·딜러 414G로 나뉩니다.</p>
   <h3>탱커·힐러 우대는 몇 %가 적당한가요?</h3>
   <p>탱커 30~100%, 힐러 10~30%가 흔하고 힐러를 딜러와 같게 두는 공대도 많습니다. 우대를 올리면 딜러 몫이 그만큼 줄어드니, 계산기로 먼저 확인하고 공대 공지에 명시하세요.</p>
   <h3>풀도핑 비용은 보통 얼마인가요?</h3>
   <p>영약·비약·음식·무기 기름/숫돌·물약까지 넣으면 1회 250~700골드 선이지만 서버 시세와 레이드 오픈 시기에 따라 크게 달라집니다. 항목별 시세를 직접 넣어 계산하세요.</p>
   <h3>무기숙련 300과 305는 적중 캡이 얼마나 차이 나나요?</h3>
-  <p>63레벨 보스를 상대로 무기숙련 300이면 특수공격 미스가 <b>9%</b>, 305면 <b>6%</b>입니다. 310이면 5.5%, 315면 5%까지 내려갑니다. 쌍수 평타(흰색)는 여기에 19%가 더 붙어 300일 때 28%가 필요하므로, 특수공격 캡과 평타 캡은 따로 보셔야 합니다. 종족 보너스가 있는 무기(인간 도검·둔기, 오크 도끼 등)를 쓰면 장비 적중을 3% 아낄 수 있습니다.</p>
+  <p>63레벨 보스(방어도 315)를 상대로 무기숙련 300이면 미스가 <b>8%</b>지만, 방어도 차이가 10을 넘을 때 적중 1%를 무시하는 코드 때문에 실제 캡은 <b>9%</b>입니다. 무기숙련 305면 차이가 10 이하로 줄어 그 코드가 빠지고 캡이 <b>6%</b>로 떨어집니다(310은 5.5%, 315는 5%). 쌍수 평타(흰색)는 여기에 19%가 더 붙어 300일 때 28%가 필요하므로, 특수공격 캡과 평타 캡은 따로 보셔야 합니다. 보스 회피도 300에서 6.5%, 315에서 5%로 줄어 들어 숙련 필요량이 달라집니다.</p>
   <h3>탱커 방어숙련은 얼마가 필요할까요?</h3>
   <p>보스 치명타 5.6%를 없애려면 <b>방어숙련 440</b>입니다(1당 0.04% 감소). 강타(크러싱 15%)는 방어숙련으로 줄지 않으니 방패 막기·생존기로 대응해야 합니다.</p>
   <h3>클래식과 포에버(시대) 모두 쓸 수 있나요?</h3>
@@ -832,8 +832,15 @@ footer.foot a{color:var(--gold-dim);text-decoration:none;border-bottom:1px dotte
   function meleeMiss(ws){
     var d = 315 - ws;               // 보스 방어도 315
     if (d <= 0) return 5;
-    if (d <= 10) return 5 + 0.1 * d;              // 305 -> 6%, 310 -> 5.5%
-    return 5 + 1 + 0.6 * (d - 10);                // 300 -> 9%
+    return d <= 10 ? 5 + 0.1 * d : 5 + 0.2 * d;   // 300 -> 미스 8%, 305 -> 6%
+  }
+  // 1.12에는 방어도 차이가 10을 넘을 때 적중 1%를 무시하는 코드가 있어 실질 캡이 1% 높습니다.
+  function hitCap(ws){
+    var d = 315 - ws;
+    return d > 10 ? meleeMiss(ws) + 1 : meleeMiss(ws);
+  }
+  function bossDodge(ws){
+    return Math.max(5, 6.5 - 0.1 * (ws - 300));
   }
 
   function setCards(needTxt, needNote, haveTxt, haveNote, gap, unit){
@@ -866,17 +873,17 @@ footer.foot a{color:var(--gold-dim);text-decoration:none;border-bottom:1px dotte
     $('s-detail').querySelector('tbody').innerHTML = html;
   }
 
-  function renderWsTable(ws){
+  function renderWsTable(ws, isRanged){
     var tbody = $('s-ws-table').querySelector('tbody');
     var html = '';
-    [290,295,300,305,310,315].forEach(function(v){
-      var m = meleeMiss(v);
+    [295,300,305,310,315].forEach(function(v){
+      var m = meleeMiss(v), c = hitCap(v);
       var on = (v === ws);
       html += '<tr' + (on ? ' style="background:rgba(217,180,90,.10)"' : '') + '>' +
         '<td style="font-weight:700">' + v + (on ? ' ←' : '') + '</td>' +
         '<td>' + m.toFixed(1) + '%</td>' +
-        '<td>' + m.toFixed(1) + '%</td>' +
-        '<td class="amt">' + (m + 19).toFixed(1) + '%</td></tr>';
+        '<td>' + c.toFixed(1) + '%</td>' +
+        '<td class="amt">' + (isRanged ? '—' : (c + 19).toFixed(1) + '%') + '</td></tr>';
     });
     tbody.innerHTML = html;
   }
@@ -890,37 +897,43 @@ footer.foot a{color:var(--gold-dim);text-decoration:none;border-bottom:1px dotte
     if (role === 'melee'){
       var ws = 300 + n('s-race') + n('s-wsgear');
       var miss = meleeMiss(ws);
+      var cap = hitCap(ws);
       var have = n('s-melee-hit');
       var exp = n('s-exp');
-      var expCap = 26;
+      var dodge = bossDodge(ws);
+      var expCap = Math.ceil(dodge / 0.25);
       $('s-rhead').textContent = '근접 특수공격(노란색) 적중 판정';
       $('s-need-k').textContent = '필요 적중';
-      setCards(miss.toFixed(1) + '%', '무기숙련 ' + ws + ' 기준', have.toFixed(1) + '%', '장비·특성 적중', have - miss, '%');
-      $('s-wsnote').textContent = '무기숙련 ' + ws + ' → 특수공격 미스 ' + miss.toFixed(1) + '% · 쌍수 평타 ' + (miss + 19).toFixed(1) + '%';
+      setCards(cap.toFixed(1) + '%', '무기숙련 ' + ws + ' · 미스 ' + miss.toFixed(1) + '%' + (cap > miss ? ' + 적중 무시 1%' : ''), have.toFixed(1) + '%', '장비·특성 적중', have - cap, '%');
+      $('s-wsnote').textContent = '무기숙련 ' + ws + ' → 특수공격 미스 ' + miss.toFixed(1) + '%, 적중 캡 ' + cap.toFixed(1) + '% · 쌍수 평타 캡 ' + (cap + 19).toFixed(1) + '%';
       detailRows([
         ['무기숙련', ws + ' (기본 300 + 보너스 ' + (ws - 300) + ')'],
-        ['특수공격(노란색) 미스', miss.toFixed(1) + '%'],
-        ['쌍수 평타(흰색) 미스', (miss + 19).toFixed(1) + '%'],
-        ['보유 적중 대비 평타 부족분', (have - (miss + 19) > 0 ? '없음' : Math.abs(have - (miss + 19)).toFixed(1) + '% 부족')],
-        ['숙련 캡 (보스 회피 ' + '6.5% 상쇄)', expCap + '점'],
-        ['보유 숙련 ' + exp + '점 판정', exp >= expCap ? '캡 달성' : (expCap - exp) + '점 부족']
+        ['특수공격(노란색) 미스 확률', miss.toFixed(1) + '%'],
+        ['적중 1% 무시 (방어도 차이 > 10)', cap > miss ? '적용 · 캡 ' + cap.toFixed(1) + '%' : '미적용'],
+        ['필요 적중 캡', cap.toFixed(1) + '%'],
+        ['쌍수 평타(흰색) 캡', (cap + 19).toFixed(1) + '% · 보유 기준 ' + (have >= cap + 19 ? '달성' : Math.abs(have - (cap + 19)).toFixed(1) + '% 부족')],
+        ['보스 회피율', dodge.toFixed(1) + '%'],
+        ['회피 상쇄 숙련', expCap + '점 · 보유 ' + exp + '점 → ' + (exp >= expCap ? '달성' : (expCap - exp) + '점 부족')],
+        ['숙련 1점 효과', '보스 회피·무막 0.25% 감소 (무막 14% → 56점)']
       ]);
-      renderWsTable(ws);
+      renderWsTable(ws, false);
     } else if (role === 'ranged'){
       var wsr = 300 + n('s-race-r');
       var missr = meleeMiss(wsr);
+      var capr = hitCap(wsr);
       var haver = n('s-ranged-hit');
       $('s-rhead').textContent = '원거리 적중 판정';
       $('s-need-k').textContent = '필요 적중';
-      setCards(missr.toFixed(1) + '%', '무기숙련 ' + wsr + ' 기준', haver.toFixed(1) + '%', '장비·특성 적중', haver - missr, '%');
-      $('s-wsnote-r').textContent = '무기숙련 ' + wsr + ' → 미스 ' + missr.toFixed(1) + '%';
+      setCards(capr.toFixed(1) + '%', '무기숙련 ' + wsr + ' 기준', haver.toFixed(1) + '%', '장비·특성 적중', haver - capr, '%');
+      $('s-wsnote-r').textContent = '무기숙련 ' + wsr + ' → 미스 ' + missr.toFixed(1) + '%, 적중 캡 ' + capr.toFixed(1) + '%';
       detailRows([
         ['무기숙련', wsr + ' (기본 300 + 보너스 ' + (wsr - 300) + ')'],
         ['원거리 미스', missr.toFixed(1) + '%'],
+        ['필요 적중 캡', capr.toFixed(1) + '%'],
         ['보유 적중', haver.toFixed(1) + '%'],
         ['숙련은 원거리에 적용되지 않음', '—']
       ]);
-      renderWsTable(wsr);
+      renderWsTable(wsr, true);
     } else if (role === 'caster'){
       var havec = n('s-caster-hit');
       var needc = 16;
