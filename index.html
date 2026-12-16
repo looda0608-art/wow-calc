@@ -44,6 +44,7 @@
       "featureList": [
         "총 경매 금액·경비·공장 몫(비율/고정)·탱커·힐러 우대(비율/고정) 반영 1인당 분배 골드",
         "분배 골드의 원화 환산과 공대창·디스코드 복붙용 정산 문구",
+        "현금 시세 표시 ON/OFF 토글(끄면 화면·복붙 문구에 원화 환산 없이 골드만 표시)",
         "영약·비약·음식·무기 기름·숫돌·물약 수량·단가로 1회 레이드 풀도핑 총비용",
         "레이드 분배금 대비 도핑비 순이익 계산",
         "골드 시세 기준 판매 수수료 5%·4% 제외 실수령 원화와 역산(필요 골드)",
@@ -73,6 +74,11 @@
           "@type": "Question",
           "name": "골드 시세와 수수료는 어떻게 반영하나요?",
           "acceptedAnswer": { "@type": "Answer", "text": "골드 시세를 '1만 골드당 원'으로 넣으면 분배금·도핑비가 바로 원화로 환산됩니다. 현금화할 때는 판매 수수료를 빼고 실수령액을 계산하며, 기본 5%·패스 4%를 버튼으로 고를 수 있습니다. 실제 수수료율과 시세는 거래 경로와 서버에 따라 다르니 직접 확인해 입력하세요." }
+        },
+        {
+          "@type": "Question",
+          "name": "현금 시세(원화 환산)를 숨길 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "네. 맨 위의 현금 시세 표시 ON/OFF 토글을 끄면(기본 OFF) 분배·도핑 결과 화면과 공대창 복붙 문구에서 원화 환산이 빠지고 골드로만 표시됩니다. 토글 상태는 브라우저에 저장돼 다음 방문에도 유지됩니다." }
         },
         {
           "@type": "Question",
@@ -149,6 +155,21 @@ h1 small{display:block;font-family:inherit;font-size:.56em;color:var(--muted);fo
 }
 .ratebar .lbl{font-size:12.5px;color:var(--gold-dim);font-weight:700;letter-spacing:.02em;white-space:nowrap}
 .ratebar .hint{font-size:11.5px;color:var(--muted)}
+.ratebar .cashhead{display:flex;align-items:center;gap:8px}
+.ratebar .ratewrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex:1 1 auto}
+.toggle{appearance:none;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line2);background:#0f0a05;color:var(--muted);border-radius:999px;padding:5px 11px 5px 6px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;transition:.15s}
+.toggle .knob{width:30px;height:18px;border-radius:999px;background:#3a2e1c;position:relative;transition:.15s}
+.toggle .knob::after{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#a99a7c;transition:.15s}
+.toggle[aria-checked="true"]{color:var(--gold-strong);border-color:var(--gold-dim)}
+.toggle[aria-checked="true"] .knob{background:#6b5220}
+.toggle[aria-checked="true"] .knob::after{left:14px;background:var(--gold-strong)}
+.ratebar .cashoffhint{display:none}
+body.cash-off .ratebar .cashoffhint{display:inline}
+body.cash-off .ratewrap{display:none}
+body.cash-off .krw{display:none !important}
+#cash-off-note{display:none}
+body.cash-off #cash-off-note{display:block}
+body.cash-off #panel-cash .cash-item{display:none}
 
 /* 탭 */
 .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;background:#160f07;border:1px solid var(--line);border-radius:12px;padding:5px;position:sticky;top:8px;z-index:20;backdrop-filter:blur(6px)}
@@ -280,13 +301,22 @@ footer.foot a{color:var(--gold-dim);text-decoration:none;border-bottom:1px dotte
 </nav>
 
 <!-- 공통 골드 시세 -->
-<div class="ratebar">
-  <span class="lbl">골드 시세</span>
-  <div class="unit" style="max-width:170px">
-    <input type="number" id="rate" value="25000" min="0" step="100" inputmode="numeric" aria-label="1만 골드당 원화 시세">
-    <span class="u">원 / 1만G</span>
+<div class="ratebar" id="ratebar">
+  <div class="cashhead">
+    <span class="lbl">현금 시세 표시</span>
+    <button type="button" class="toggle" id="cashToggle" role="switch" aria-checked="false" aria-label="현금 시세 표시 켜기/끄기">
+      <span class="knob" aria-hidden="true"></span><b id="cashToggleText">OFF</b>
+    </button>
   </div>
-  <span class="hint">서버 시세를 넣으면 모든 탭의 원화 환산에 반영됩니다 (예시값)</span>
+  <span class="hint cashoffhint" id="cashOffHint">현금 시세가 꺼져 있어 화면·복붙 문구에 원화 환산이 나오지 않습니다 (골드로만 표시)</span>
+  <div class="ratewrap" id="ratewrap">
+    <span class="lbl">골드 시세</span>
+    <div class="unit" style="max-width:170px">
+      <input type="number" id="rate" value="25000" min="0" step="100" inputmode="numeric" aria-label="1만 골드당 원화 시세">
+      <span class="u">원 / 1만G</span>
+    </div>
+    <span class="hint">서버 시세를 넣으면 모든 탭의 원화 환산에 반영됩니다 (예시값)</span>
+  </div>
 </div>
 
 <!-- 탭 -->
@@ -361,11 +391,11 @@ footer.foot a{color:var(--gold-dim);text-decoration:none;border-bottom:1px dotte
   <div class="result">
     <div class="rhead">정산 결과 · 1인당 분배</div>
     <div class="rgrid" id="d-cards">
-      <div class="rbox hl"><div class="rk">딜러 1인</div><div class="rv" id="d-pay-dealer">0<em>G</em></div><div class="rw" id="d-krw-dealer">약 0원</div></div>
-      <div class="rbox"><div class="rk">탱커 1인</div><div class="rv" id="d-pay-tank">0<em>G</em></div><div class="rw" id="d-krw-tank">약 0원</div></div>
-      <div class="rbox"><div class="rk">힐러 1인</div><div class="rv" id="d-pay-heal">0<em>G</em></div><div class="rw" id="d-krw-heal">약 0원</div></div>
+      <div class="rbox hl"><div class="rk">딜러 1인</div><div class="rv" id="d-pay-dealer">0<em>G</em></div><div class="rw krw" id="d-krw-dealer">약 0원</div></div>
+      <div class="rbox"><div class="rk">탱커 1인</div><div class="rv" id="d-pay-tank">0<em>G</em></div><div class="rw krw" id="d-krw-tank">약 0원</div></div>
+      <div class="rbox"><div class="rk">힐러 1인</div><div class="rv" id="d-pay-heal">0<em>G</em></div><div class="rw krw" id="d-krw-heal">약 0원</div></div>
       <div class="rbox"><div class="rk">분배 풀</div><div class="rv" id="d-pool">0<em>G</em></div><div class="rw" id="d-pool-krw">경비·공장 몫 제외</div></div>
-      <div class="rbox"><div class="rk">공장 몫</div><div class="rv" id="d-leader">0<em>G</em></div><div class="rw" id="d-leader-krw">약 0원</div></div>
+      <div class="rbox"><div class="rk">공장 몫</div><div class="rv" id="d-leader">0<em>G</em></div><div class="rw krw" id="d-leader-krw">약 0원</div></div>
       <div class="rbox"><div class="rk">잔여 (공대비·팁)</div><div class="rv" id="d-remain">0<em>G</em></div><div class="rw" id="d-remain-note">버림 처리 후</div></div>
     </div>
   </div>
@@ -411,8 +441,8 @@ footer.foot a{color:var(--gold-dim);text-decoration:none;border-bottom:1px dotte
   <div class="result">
     <div class="rhead">풀도핑 비용 합계</div>
     <div class="rgrid">
-      <div class="rbox hl"><div class="rk">1회 도핑 총액</div><div class="rv" id="p-total">0<em>G</em></div><div class="rw" id="p-total-krw">약 0원</div></div>
-      <div class="rbox"><div class="rk"><span id="p-count-rk">1회</span> 기준 합계</div><div class="rv" id="p-total-n">0<em>G</em></div><div class="rw" id="p-total-n-krw">약 0원</div></div>
+      <div class="rbox hl"><div class="rk">1회 도핑 총액</div><div class="rv" id="p-total">0<em>G</em></div><div class="rw krw" id="p-total-krw">약 0원</div></div>
+      <div class="rbox"><div class="rk"><span id="p-count-rk">1회</span> 기준 합계</div><div class="rv" id="p-total-n">0<em>G</em></div><div class="rw krw" id="p-total-n-krw">약 0원</div></div>
       <div class="rbox"><div class="rk">레이드 1회 순이익</div><div class="rv" id="p-net">0<em>G</em></div><div class="rw" id="p-net-krw">분배금 − 도핑비</div></div>
     </div>
   </div>
@@ -430,7 +460,12 @@ footer.foot a{color:var(--gold-dim);text-decoration:none;border-bottom:1px dotte
 
 <!-- ============ 3. 골드 ↔ 현금 ============ -->
 <section class="panel" id="panel-cash">
-  <div class="card">
+  <div class="card" id="cash-off-note">
+    <h2>💱 골드 환산 <span class="sub">현금 시세 표시가 꺼져 있습니다</span></h2>
+    <p class="desc">현금 시세 표시를 켜면 골드→원화 환산, 판매 수수료 제외 실수령액, 목표 금액 역산을 쓸 수 있습니다.</p>
+    <button type="button" class="btn sm" id="cashOnBtn">현금 시세 표시 켜기</button>
+  </div>
+  <div class="card cash-item">
     <h2>💱 판매 수수료 제외 실수령액 <span class="sub">골드 → 원</span></h2>
     <div class="grid g2">
       <label class="field"><span class="fl">판매할 골드</span>
@@ -448,7 +483,7 @@ footer.foot a{color:var(--gold-dim);text-decoration:none;border-bottom:1px dotte
     </div>
   </div>
 
-  <div class="result">
+  <div class="result cash-item">
     <div class="rhead">실수령 계산</div>
     <div class="rgrid">
       <div class="rbox"><div class="rk">판매 총액</div><div class="rv" id="c-gross">0<em>원</em></div><div class="rw" id="c-gross-note">수수료 전</div></div>
@@ -457,7 +492,7 @@ footer.foot a{color:var(--gold-dim);text-decoration:none;border-bottom:1px dotte
     </div>
   </div>
 
-  <div class="card">
+  <div class="card cash-item">
     <h2>🎯 목표 금액 역산 <span class="sub">원 → 골드</span></h2>
     <div class="grid g2">
       <label class="field"><span class="fl">받고 싶은 실수령액</span>
@@ -472,7 +507,7 @@ footer.foot a{color:var(--gold-dim);text-decoration:none;border-bottom:1px dotte
     </div>
   </div>
 
-  <div class="card">
+  <div class="card cash-item">
     <h2>📊 시세별 실수령표 <span class="sub">현재 시세·수수료 기준</span></h2>
     <table class="calc" id="c-table">
       <thead><tr><th>골드</th><th style="text-align:right">총액</th><th style="text-align:right">수수료</th><th style="text-align:right">실수령</th></tr></thead>
@@ -480,7 +515,7 @@ footer.foot a{color:var(--gold-dim);text-decoration:none;border-bottom:1px dotte
     </table>
   </div>
 
-  <div class="warn">골드를 현금으로 사고파는 행위는 게임 이용약관에서 금지되며 계정 제재·영구 정지로 이어질 수 있습니다. 이 계산기는 시세·수수료 감각과 계정 간 정산 금액을 확인하는 참고용입니다. 실제 수수료율과 거래 가능 여부는 이용하는 경로의 안내를 따르세요.</div>
+  <div class="warn cash-item">골드를 현금으로 사고파는 행위는 게임 이용약관에서 금지되며 계정 제재·영구 정지로 이어질 수 있습니다. 이 계산기는 시세·수수료 감각과 계정 간 정산 금액을 확인하는 참고용입니다. 실제 수수료율과 거래 가능 여부는 이용하는 경로의 안내를 따르세요.</div>
 </section>
 
 <!-- ============ 4. 전투 스펙 캡 ============ -->
@@ -599,6 +634,8 @@ footer.foot a{color:var(--gold-dim);text-decoration:none;border-bottom:1px dotte
   <p>탱커 30~100%, 힐러 10~30%가 흔하고 힐러를 딜러와 같게 두는 공대도 많습니다. 우대를 올리면 딜러 몫이 그만큼 줄어드니, 계산기로 먼저 확인하고 공대 공지에 명시하세요.</p>
   <h3>풀도핑 비용은 보통 얼마인가요?</h3>
   <p>영약·비약·음식·무기 기름/숫돌·물약까지 넣으면 1회 250~700골드 선이지만 서버 시세와 레이드 오픈 시기에 따라 크게 달라집니다. 항목별 시세를 직접 넣어 계산하세요.</p>
+  <h3>현금 시세(원화 환산)를 숨길 수 있나요?</h3>
+  <p>네. 맨 위의 <b>현금 시세 표시 ON/OFF</b> 토글을 끄면(기본 OFF) 분배·도핑 결과 화면과 공대창 복붙 문구에서 원화 환산이 빠지고 골드로만 깔끔하게 표시됩니다. 토글 상태는 브라우저에 저장돼 다음 방문에도 유지됩니다.</p>
   <h3>무기숙련 300과 305는 적중 캡이 얼마나 차이 나나요?</h3>
   <p>63레벨 보스(방어도 315)를 상대로 무기숙련 300이면 미스가 <b>8%</b>지만, 방어도 차이가 10을 넘을 때 적중 1%를 무시하는 코드 때문에 실제 캡은 <b>9%</b>입니다. 무기숙련 305면 차이가 10 이하로 줄어 그 코드가 빠지고 캡이 <b>6%</b>로 떨어집니다(310은 5.5%, 315는 5%). 쌍수 평타(흰색)는 여기에 19%가 더 붙어 300일 때 28%가 필요하므로, 특수공격 캡과 평타 캡은 따로 보셔야 합니다. 보스 회피도 300에서 6.5%, 315에서 5%로 줄어 들어 숙련 필요량이 달라집니다.</p>
   <h3>탱커 방어숙련은 얼마가 필요할까요?</h3>
@@ -652,6 +689,24 @@ footer.foot a{color:var(--gold-dim);text-decoration:none;border-bottom:1px dotte
   function rate(){ return n('rate') > 0 ? n('rate') : 0; }
   function goldToKrw(g){ return g * rate() / 10000; }
   function wonTxt(w){ return '약 ' + nf(w) + '원'; }
+
+  /* ---------- 현금 시세 표시 ON/OFF 토글 ---------- */
+  var CASH_KEY = 'wowcalc_cash_show';
+  var cashOn = false;
+  try { cashOn = localStorage.getItem(CASH_KEY) === '1'; } catch(e){ cashOn = false; }
+  function applyCash(){
+    document.body.classList.toggle('cash-off', !cashOn);
+    var t = $('cashToggle');
+    if (t) t.setAttribute('aria-checked', cashOn ? 'true' : 'false');
+    var tt = $('cashToggleText');
+    if (tt) tt.textContent = cashOn ? 'ON' : 'OFF';
+    calcDist(); calcDope(); calcCash();
+  }
+  function setCash(v){
+    cashOn = !!v;
+    try { localStorage.setItem(CASH_KEY, cashOn ? '1' : '0'); } catch(e){}
+    applyCash();
+  }
 
   /* ---------- 탭 ---------- */
   var tabs = document.querySelectorAll('.tab');
@@ -750,7 +805,7 @@ footer.foot a{color:var(--gold-dim);text-decoration:none;border-bottom:1px dotte
     lines.push('· 힐러 1인 : ' + nf(ph) + 'G (x' + heals + ')');
     lines.push('· 딜러 1인 : ' + nf(pd) + 'G (x' + dealers + ')');
     if (remain > 0) lines.push('· 잔여 : ' + nf(remain) + 'G (공대비)');
-    if (rate() > 0) lines.push('※ 골드 시세 1만G=' + nf(rate()) + '원 기준 딜러 ' + nf(goldToKrw(pd)) + '원');
+    if (cashOn && rate() > 0) lines.push('※ 골드 시세 1만G=' + nf(rate()) + '원 기준 딜러 ' + nf(goldToKrw(pd)) + '원');
     lines.push('수고하셨습니다!');
     $('d-text').value = lines.join('\n');
 
@@ -824,7 +879,9 @@ footer.foot a{color:var(--gold-dim);text-decoration:none;border-bottom:1px dotte
     el.innerHTML = nf(net) + '<em>G</em>';
     el.style.color = net >= 0 ? '' : 'var(--red)';
     if (lastDist.dealer > 0){
-      el2.textContent = (net >= 0 ? '흑자 · ' : '적자 · ') + '약 ' + nf(Math.abs(goldToKrw(net))) + '원';
+      el2.textContent = cashOn
+        ? ((net >= 0 ? '흑자 · ' : '적자 · ') + '약 ' + nf(Math.abs(goldToKrw(net))) + '원')
+        : ((net >= 0 ? '흑자 · ' : '적자 · ') + nf(Math.abs(net)) + 'G');
     } else {
       el2.textContent = '1번 탭에서 분배금을 먼저 계산하세요';
     }
@@ -1033,6 +1090,14 @@ footer.foot a{color:var(--gold-dim);text-decoration:none;border-bottom:1px dotte
   ['c-gold','c-fee','c-target'].forEach(function(id){ $(id).addEventListener('input', calcCash); });
 
   $('rate').addEventListener('input', function(){ calcDist(); calcDope(); calcCash(); });
+  $('cashToggle').addEventListener('click', function(){
+    setCash(!cashOn);
+    if (window.gtag) gtag('event', 'cash_toggle', { state: cashOn ? 'on' : 'off' });
+  });
+  $('cashOnBtn').addEventListener('click', function(){
+    setCash(true);
+    if (window.gtag) gtag('event', 'cash_toggle', { state: 'on', from: 'cash_tab' });
+  });
 
   $('p-add').addEventListener('click', function(){ addRow(); });
   $('p-reset').addEventListener('click', renderPreset);
@@ -1053,9 +1118,8 @@ footer.foot a{color:var(--gold-dim);text-decoration:none;border-bottom:1px dotte
   });
 
   renderPreset();
-  calcDist();
-  calcCash();
   calcSpec();
+  applyCash();
 })();
 </script>
 </body>
