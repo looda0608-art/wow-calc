@@ -1,6 +1,6 @@
 # 와우 골팟·스펙 캡 계산기 (클래식 · 포에버)
 
-https://looda0608-art.github.io/wow-calc/
+https://loodatools.com/wow-calc/
 
 월드 오브 워크래프트 클래식·포에버(시대) 서버용 무료 웹 계산기. 설치·로그인 없이 브라우저에서 바로 사용합니다.
 
