@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>와우 골팟·적중 캡 계산기 | 클래식·포에버 분배금·도핑비·골드 시세</title>
-<meta name="description" content="월드 오브 워크래프트 클래식·포에버 통합 계산기. 골팟(GDKP) 총 경매 금액·인원·경비·공장 몫·탱커/힐러 우대를 넣으면 1인당 분배 골드와 원화, 공대창에 붙여넣을 정산 문구까지. 풀도핑 비용(영약·비약·음식·무기 기름·숫돌·물약), 골드↔현금 수수료(5%·4%) 실수령액, 근접·원거리·캐스터·탱커의 적중·숙련·방어숙련 캡 대비 부족분·초과분까지 한 페이지에서. 로그인·광고 없이 무료.">
+<meta name="description" content="월드 오브 워크래프트 클래식·포에버 통합 계산기. 골팟(GDKP) 총 경매 금액·인원·경비·공장 몫·탱커/힐러 우대를 넣으면 1인당 분배 골드와 원화, 공대창에 붙여넣을 정산 문구까지. 아이템별 낙찰 장부(구매자·낙찰가 자동 합산·구매자별 입금 합계), 풀도핑 비용(영약·비약·음식·무기 기름·숫돌·물약), 골드↔현금 수수료(5%·4%) 실수령액, 근접·원거리·캐스터·탱커의 적중·숙련·방어숙련 캡 대비 부족분·초과분까지 한 페이지에서. 로그인·광고 없이 무료.">
 <meta name="keywords" content="와우 계산기, 와우 클래식 계산기, 와우 포에버, 골팟 계산기, GDKP 계산기, 골팟 분배, 레이드 분배금, 공대 분배, 경매 분배 계산기, 도핑 계산기, 풀도핑 비용, 영약 시세, 골드 시세, 골드 환율, 골드 현금 환산, 수수료 계산, 와우 골드 계산기, 클래식 도핑, 탱커 우대, 힐러 우대, 공장 수수료, 적중 캡, 적중 계산기, 숙련 캡, 무기숙련, 방어숙련, 방숙 440, 캐스터 적중 16, 탱커 방숙">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="와우 클래식 계산기">
@@ -43,6 +43,7 @@
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
       "featureList": [
         "총 경매 금액·경비·공장 몫(비율/고정)·탱커·힐러 우대(비율/고정) 반영 1인당 분배 골드",
+        "아이템별 낙찰 장부(아이템명·구매자·낙찰가 자동 합산, 구매자별 입금 합계, 복붙 문구 포함, localStorage 저장)",
         "분배 골드의 원화 환산과 공대창·디스코드 복붙용 정산 문구",
         "현금 시세 표시 ON/OFF 토글(끄면 화면·복붙 문구에 원화 환산 없이 골드만 표시)",
         "영약·비약·음식·무기 기름·숫돌·물약 수량·단가로 1회 레이드 풀도핑 총비용",
@@ -74,6 +75,11 @@
           "@type": "Question",
           "name": "골드 시세와 수수료는 어떻게 반영하나요?",
           "acceptedAnswer": { "@type": "Answer", "text": "골드 시세를 '1만 골드당 원'으로 넣으면 분배금·도핑비가 바로 원화로 환산됩니다. 현금화할 때는 판매 수수료를 빼고 실수령액을 계산하며, 기본 5%·패스 4%를 버튼으로 고를 수 있습니다. 실제 수수료율과 시세는 거래 경로와 서버에 따라 다르니 직접 확인해 입력하세요." }
+        },
+        {
+          "@type": "Question",
+          "name": "골팟에서 아이템별 구매자와 낙찰가를 합산할 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "네. 골팟 분배 탭의 '금액 입력'에서 '아이템별 장부'를 선택하면 아이템명·구매자·낙찰가 행을 추가해 낙찰 내역을 적을 수 있습니다. 행들의 낙찰가 합계가 총 경매 금액에 자동 반영되고, 같은 구매자 닉네임이 여러 아이템을 샀으면 구매자별 입금 합계(예: 김전사 1,500G (2건))로 모아 보여 줍니다. 복붙 문구에도 아이템 낙찰 내역과 구매자별 입금 합계가 들어가며, 장부는 브라우저에 저장돼 새로고침해도 유지됩니다. 총 골드만 바로 치고 싶을 때는 '간편 총액'을 쓰면 됩니다." }
         },
         {
           "@type": "Question",
@@ -269,6 +275,43 @@ footer.foot a{color:var(--gold-dim);text-decoration:none;border-bottom:1px dotte
 .faq h3{font-size:13.5px;color:var(--gold);margin:14px 0 4px;font-family:Georgia,"Noto Serif KR",serif}
 .faq p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.7}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* 아이템별 낙찰 장부 */
+.modebar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.modebar .lbl{font-size:12px;color:var(--muted);font-weight:700}
+.modebar .note{margin:0}
+.autotag{display:none;font-size:10.5px;font-weight:700;color:var(--gold);background:rgba(217,180,90,.12);border:1px solid var(--line2);border-radius:999px;padding:1px 7px;margin-left:5px;vertical-align:middle}
+body.ledger-on .autotag{display:inline-block}
+input.auto{background:#120d07;color:var(--gold-strong);border-style:dashed;cursor:default;opacity:.95}
+#ledger-card{display:none}
+body.ledger-on #ledger-card{display:block}
+.ltable{display:grid;gap:6px}
+.lhead,.lrow{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) 112px 32px;gap:6px;align-items:center}
+.lhead{padding:0 2px 2px;font-size:11.5px;color:var(--muted);font-weight:600}
+.lhead .r{text-align:right}
+.lrow input{font-size:14px;padding:8px 9px}
+.lrow .l-price{text-align:right;font-variant-numeric:tabular-nums}
+.lrow .l-del{text-align:center}
+.lrow .l-del button{background:transparent;border:0;color:#8a6a4a;font-size:18px;cursor:pointer;line-height:1;padding:4px;width:100%}
+.lrow .l-del button:hover{color:var(--red)}
+.lempty{font-size:12px;color:var(--muted);padding:11px 8px;text-align:center;border:1px dashed var(--line);border-radius:9px}
+@media(max-width:560px){
+  .lhead{display:none}
+  .lrow{grid-template-columns:minmax(0,1fr) 104px 28px;grid-template-areas:"item item del" "buyer price del";row-gap:6px}
+  .lrow .l-item{grid-area:item}
+  .lrow .l-buyer{grid-area:buyer}
+  .lrow .l-price{grid-area:price}
+  .lrow .l-del{grid-area:del;align-self:stretch;display:flex;align-items:center}
+}
+.lsum{margin-top:14px;border:1px solid var(--line);border-radius:10px;background:#120d07;padding:11px 12px}
+.lsum .lh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--gold);font-weight:700;margin-bottom:9px}
+.lsum .lh .sub{margin-left:auto;color:var(--muted);font-weight:600;font-size:11.5px;font-variant-numeric:tabular-nums}
+.paylist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px}
+.paylist li{display:flex;align-items:center;gap:7px;font-size:13px;background:#191207;border:1px solid var(--line);border-radius:8px;padding:7px 10px;min-width:0}
+.paylist li.none{display:block;grid-column:1/-1;border:0;background:transparent;padding:2px;color:var(--muted);font-size:12px}
+.paylist .nm{font-weight:700;color:var(--text);overflow-wrap:anywhere;min-width:0}
+.paylist .ct{font-size:11px;color:var(--muted);white-space:nowrap}
+.paylist .amt{margin-left:auto;font-weight:800;color:var(--gold-strong);font-variant-numeric:tabular-nums;white-space:nowrap}
 </style>
 <!-- Google tag (gtag.js) — GA4 방문자 추적 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-T49T0RE5WC"></script>
@@ -287,7 +330,7 @@ footer.foot a{color:var(--gold-dim);text-decoration:none;border-bottom:1px dotte
   <h1>와우 골팟 계산기
     <small>분배금 · 풀도핑 비용 · 골드 환산 · 적중·숙련·방숙 캡</small>
   </h1>
-  <p>경매 총액과 인원만 넣으면 1인 분배 골드·원화·공대창 복붙 문구까지 한 번에. 풀도핑 비용과 골드 수수료, 적중·숙련·방어숙련 캡까지 네 탭으로 정리했어요. 클래식과 포에버(시대) 서버 모두 사용할 수 있습니다.</p>
+  <p>경매 총액과 인원만 넣으면 1인 분배 골드·원화·공대창 복붙 문구까지 한 번에. 아이템별 구매자·낙찰가 장부로 합산할 수도 있고, 풀도핑 비용과 골드 수수료, 적중·숙련·방어숙련 캡까지 네 탭으로 정리했어요. 클래식과 포에버(시대) 서버 모두 사용할 수 있습니다.</p>
 </header>
 
 <!-- 포에버 전용 도구 바로가기 -->
@@ -331,8 +374,16 @@ footer.foot a{color:var(--gold-dim);text-decoration:none;border-bottom:1px dotte
 <section class="panel on" id="panel-dist">
   <div class="card">
     <h2>🎯 경매·인원 <span class="sub">골드 단위로 입력</span></h2>
+    <div class="modebar">
+      <span class="lbl">금액 입력</span>
+      <div class="seg" id="d-mode" role="group" aria-label="금액 입력 방식">
+        <button type="button" data-mode="simple" class="on" aria-pressed="true">간편 총액</button>
+        <button type="button" data-mode="ledger" aria-pressed="false">🧾 아이템별 장부</button>
+      </div>
+      <span class="note" id="d-mode-hint">총 골드만 바로 입력합니다</span>
+    </div>
     <div class="grid g2">
-      <label class="field"><span class="fl">총 경매 금액</span>
+      <label class="field"><span class="fl">총 경매 금액<span class="autotag" id="d-total-auto">장부 합계 자동 반영</span></span>
         <div class="unit"><input type="number" id="d-total" value="12500" min="0" step="50" inputmode="numeric"><span class="u">G</span></div>
       </label>
       <label class="field"><span class="fl">총 인원 (공장 포함)</span>
@@ -357,6 +408,21 @@ footer.foot a{color:var(--gold-dim);text-decoration:none;border-bottom:1px dotte
           <div class="unit" style="flex:1"><input type="number" id="d-leader-val" value="5" min="0" step="1" inputmode="numeric"><span class="u" id="d-leader-unit">%</span></div>
         </div>
       </label>
+    </div>
+  </div>
+
+  <div class="card" id="ledger-card">
+    <h2>🧾 아이템별 낙찰 장부 <span class="sub">구매자·낙찰가 → 자동 합산</span></h2>
+    <p class="desc">아이템별로 구매자와 낙찰가를 적으면 합계가 <b>총 경매 금액</b>에 자동 반영되고, 같은 구매자가 여러 아이템을 샀을 때는 <b>구매자별 입금 합계</b>로 따로 모아 줍니다. 장부는 이 브라우저에 저장돼 새로고침해도 남아 있습니다.</p>
+    <div class="lhead"><span>아이템명 (선택)</span><span>구매자</span><span class="r">구매가 (G)</span><span></span></div>
+    <div class="ltable" id="d-ledger-rows"></div>
+    <div class="row" style="margin-top:12px">
+      <button type="button" class="btn sm" id="d-item-add">＋ 아이템 추가</button>
+      <button type="button" class="btn sm ghost" id="d-item-clear">전체 비우기</button>
+    </div>
+    <div class="lsum" id="d-paysum">
+      <div class="lh">👤 구매자별 입금 합계 <span class="sub" id="d-paystat">0건 · 0G</span></div>
+      <ul class="paylist" id="d-paylist"></ul>
     </div>
   </div>
 
@@ -634,6 +700,8 @@ footer.foot a{color:var(--gold-dim);text-decoration:none;border-bottom:1px dotte
   <p>탱커 30~100%, 힐러 10~30%가 흔하고 힐러를 딜러와 같게 두는 공대도 많습니다. 우대를 올리면 딜러 몫이 그만큼 줄어드니, 계산기로 먼저 확인하고 공대 공지에 명시하세요.</p>
   <h3>풀도핑 비용은 보통 얼마인가요?</h3>
   <p>영약·비약·음식·무기 기름/숫돌·물약까지 넣으면 1회 250~700골드 선이지만 서버 시세와 레이드 오픈 시기에 따라 크게 달라집니다. 항목별 시세를 직접 넣어 계산하세요.</p>
+  <h3>골팟에서 아이템별 구매자와 낙찰가를 합산할 수 있나요?</h3>
+  <p>네. 골팟 분배 탭의 <b>금액 입력</b>에서 <b>🧾 아이템별 장부</b>를 고르면 아이템명·구매자·낙찰가 행을 추가해 낙찰 내역을 적을 수 있습니다. 행들의 낙찰가 합계가 <b>총 경매 금액</b>에 자동 반영되고, 같은 구매자 닉네임이 여러 아이템을 샀으면 <b>구매자별 입금 합계</b>(예: 김전사 1,500G (2건))로 모아 보여 줍니다. 복붙 문구에도 아이템 낙찰 내역과 구매자별 입금 합계가 들어가고, 장부는 브라우저에 저장돼 새로고침해도 남아 있습니다. 총 골드만 바로 치고 싶을 때는 <b>간편 총액</b>을 쓰면 됩니다.</p>
   <h3>현금 시세(원화 환산)를 숨길 수 있나요?</h3>
   <p>네. 맨 위의 <b>현금 시세 표시 ON/OFF</b> 토글을 끄면(기본 OFF) 분배·도핑 결과 화면과 공대창 복붙 문구에서 원화 환산이 빠지고 골드로만 깔끔하게 표시됩니다. 토글 상태는 브라우저에 저장돼 다음 방문에도 유지됩니다.</p>
   <h3>무기숙련 300과 305는 적중 캡이 얼마나 차이 나나요?</h3>
@@ -706,6 +774,192 @@ footer.foot a{color:var(--gold-dim);text-decoration:none;border-bottom:1px dotte
     cashOn = !!v;
     try { localStorage.setItem(CASH_KEY, cashOn ? '1' : '0'); } catch(e){}
     applyCash();
+  }
+
+  /* ---------- 아이템별 낙찰 장부 ---------- */
+  var LEDGER_KEY = 'wowcalc_ledger_v1';
+  var ledgerMode = false;            // true = 아이템별 장부 모드, false = 간편 총액 모드
+  var ledgerRows = [];               // [{ name, buyer, price }]
+  var simpleTotal = 12500;           // 간편 총액 모드에서 입력한 총액
+
+  function escHtml(s){
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function ledgerNum(v){ var x = parseFloat(v); return isFinite(x) && x > 0 ? x : 0; }
+  function ledgerTotal(){
+    var t = 0;
+    ledgerRows.forEach(function(r){ t += ledgerNum(r.price); });
+    return t;
+  }
+  function ledgerEntries(){
+    return ledgerRows.filter(function(r){
+      return String(r.name || '').trim() !== '' || String(r.buyer || '').trim() !== '' || ledgerNum(r.price) > 0;
+    });
+  }
+  function buyerSummary(){
+    var order = [], map = {};
+    ledgerEntries().forEach(function(r){
+      var nm = String(r.buyer || '').trim().replace(/\s+/g, ' ');
+      var key = nm ? nm.toLowerCase() : '__none__';
+      if (!map[key]){ map[key] = { name: nm, total: 0, count: 0 }; order.push(key); }
+      map[key].total += ledgerNum(r.price);
+      map[key].count += 1;
+    });
+    return order.map(function(k){ return map[k]; }).sort(function(a,b){ return b.total - a.total; });
+  }
+  function saveLedger(){
+    try {
+      localStorage.setItem(LEDGER_KEY, JSON.stringify({
+        mode: ledgerMode ? 'ledger' : 'simple',
+        rows: ledgerRows.map(function(r){ return { name: String(r.name || ''), buyer: String(r.buyer || ''), price: ledgerNum(r.price) }; }),
+        simpleTotal: simpleTotal
+      }));
+    } catch(e){}
+  }
+  function loadLedger(){
+    try {
+      var raw = localStorage.getItem(LEDGER_KEY);
+      if (!raw) return;
+      var d = JSON.parse(raw);
+      if (!d || typeof d !== 'object') return;
+      if (Array.isArray(d.rows)){
+        ledgerRows = d.rows.filter(function(r){ return r && typeof r === 'object'; }).map(function(r){
+          return { name: r.name == null ? '' : String(r.name), buyer: r.buyer == null ? '' : String(r.buyer), price: ledgerNum(r.price) };
+        });
+      }
+      if (d.mode === 'ledger') ledgerMode = true;
+      if (isFinite(parseFloat(d.simpleTotal))) simpleTotal = ledgerNum(d.simpleTotal);
+    } catch(e){ ledgerRows = []; ledgerMode = false; }
+  }
+  function renderLedgerSummary(){
+    var entries = ledgerEntries();
+    var sum = 0;
+    entries.forEach(function(r){ sum += ledgerNum(r.price); });
+    var buyers = buyerSummary();
+    var list = $('d-paylist');
+    if (!entries.length){
+      list.innerHTML = '<li class="none">아직 장부가 비어 있습니다. 아이템을 추가하면 구매자별 입금 합계가 여기에 표시됩니다.</li>';
+    } else {
+      var html = '';
+      buyers.forEach(function(b){
+        html += '<li><span class="nm">' + escHtml(b.name || '구매자 미입력') + '</span>' +
+                '<span class="ct">' + b.count + '건</span>' +
+                '<span class="amt">' + nf(b.total) + 'G</span></li>';
+      });
+      list.innerHTML = html;
+    }
+    $('d-paystat').textContent = entries.length + '건 · ' + nf(sum) + 'G';
+  }
+  function refreshLedger(){
+    var rowsEl = $('d-ledger-rows');
+    var empty = rowsEl.querySelector('.lempty');
+    var hasRows = rowsEl.querySelectorAll('.lrow').length > 0;
+    if (!hasRows && !empty){
+      var d = document.createElement('div');
+      d.className = 'lempty';
+      d.textContent = '아직 아이템이 없습니다. 「＋ 아이템 추가」로 낙찰 내역을 적어 보세요.';
+      rowsEl.appendChild(d);
+    } else if (hasRows && empty){
+      empty.parentNode.removeChild(empty);
+    }
+    if (ledgerMode){
+      var total = ledgerTotal();
+      $('d-total').value = total > 0 ? total : '';
+    }
+    renderLedgerSummary();
+    saveLedger();
+    calcDist();
+  }
+  function addLedgerRow(row, focus){
+    var r = { name:'', buyer:'', price:0 };
+    if (row){ r.name = String(row.name || ''); r.buyer = String(row.buyer || ''); r.price = ledgerNum(row.price); }
+    ledgerRows.push(r);
+    var div = document.createElement('div');
+    div.className = 'lrow';
+    div.innerHTML =
+      '<input type="text" class="l-item" placeholder="예: 룬도끼" aria-label="아이템명 (선택)" autocomplete="off">' +
+      '<input type="text" class="l-buyer" placeholder="구매자 닉네임" aria-label="구매자" autocomplete="off">' +
+      '<input type="number" class="l-price" min="0" step="50" inputmode="numeric" placeholder="0" aria-label="구매가 골드">' +
+      '<div class="l-del"><button type="button" aria-label="행 삭제">×</button></div>';
+    var itemEl = div.querySelector('.l-item');
+    var buyerEl = div.querySelector('.l-buyer');
+    var priceEl = div.querySelector('.l-price');
+    itemEl.value = r.name;
+    buyerEl.value = r.buyer;
+    if (r.price > 0) priceEl.value = r.price;
+    function onEdit(){
+      r.name = itemEl.value;
+      r.buyer = buyerEl.value;
+      r.price = ledgerNum(priceEl.value);
+      refreshLedger();
+    }
+    itemEl.addEventListener('input', onEdit);
+    buyerEl.addEventListener('input', onEdit);
+    priceEl.addEventListener('input', onEdit);
+    div.querySelector('.l-del button').addEventListener('click', function(){
+      var i = ledgerRows.indexOf(r);
+      if (i >= 0) ledgerRows.splice(i, 1);
+      if (div.parentNode) div.parentNode.removeChild(div);
+      refreshLedger();
+    });
+    $('d-ledger-rows').appendChild(div);
+    if (focus) itemEl.focus();
+    return div;
+  }
+  function setLedgerMode(mode, fromUser){
+    var wantLedger = (mode === 'ledger');
+    var totalEl = $('d-total');
+    var changed = ledgerMode !== wantLedger;
+    if (fromUser && changed && wantLedger) simpleTotal = ledgerNum(totalEl.value);
+    ledgerMode = wantLedger;
+    document.body.classList.toggle('ledger-on', ledgerMode);
+    Array.prototype.forEach.call(document.querySelectorAll('#d-mode button'), function(b){
+      var on = b.getAttribute('data-mode') === (ledgerMode ? 'ledger' : 'simple');
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    $('d-mode-hint').textContent = ledgerMode
+      ? '아이템별 낙찰가 합계가 총 경매 금액에 자동 반영됩니다'
+      : '총 골드만 바로 입력합니다';
+    if (ledgerMode){
+      totalEl.readOnly = true;
+      totalEl.setAttribute('aria-readonly', 'true');
+      totalEl.classList.add('auto');
+      if (fromUser && changed && ledgerRows.length === 0) addLedgerRow(null, true);
+      refreshLedger();
+    } else {
+      totalEl.readOnly = false;
+      totalEl.removeAttribute('aria-readonly');
+      totalEl.classList.remove('auto');
+      totalEl.value = simpleTotal > 0 ? simpleTotal : '';
+      refreshLedger();
+    }
+  }
+  function initLedger(){
+    loadLedger();
+    var rowsEl = $('d-ledger-rows');
+    rowsEl.innerHTML = '';
+    var loadedRows = ledgerRows.slice();
+    ledgerRows = [];
+    loadedRows.forEach(function(r){ addLedgerRow(r, false); });
+    Array.prototype.forEach.call(document.querySelectorAll('#d-mode button'), function(b){
+      b.addEventListener('click', function(){
+        setLedgerMode(b.getAttribute('data-mode'), true);
+        if (window.gtag) gtag('event', 'ledger_mode', { mode: ledgerMode ? 'ledger' : 'simple' });
+      });
+    });
+    $('d-item-add').addEventListener('click', function(){
+      addLedgerRow(null, true);
+      refreshLedger();
+      if (window.gtag) gtag('event', 'ledger_add_row');
+    });
+    $('d-item-clear').addEventListener('click', function(){
+      ledgerRows = [];
+      rowsEl.innerHTML = '';
+      refreshLedger();
+      if (window.gtag) gtag('event', 'ledger_clear');
+    });
+    setLedgerMode(ledgerMode ? 'ledger' : 'simple', false);
   }
 
   /* ---------- 탭 ---------- */
@@ -801,6 +1055,29 @@ footer.foot a{color:var(--gold-dim);text-decoration:none;border-bottom:1px dotte
     lines.push('[골팟 분배 정산]');
     lines.push('총 경매 ' + nf(total) + 'G · 경비 ' + nf(expense) + 'G' + (leader > 0 ? ' · 공장 몫 ' + nf(leader) + 'G' : ''));
     lines.push('분배 풀 ' + nf(pool) + 'G · ' + members + '명 (탱' + tanks + '/힐' + heals + '/딜' + dealers + ')');
+    if (ledgerMode){
+      var entries = ledgerEntries();
+      if (entries.length){
+        var ledgerSum = 0;
+        entries.forEach(function(r){ ledgerSum += ledgerNum(r.price); });
+        lines.push('');
+        lines.push('■ 아이템 낙찰 내역 (' + entries.length + '건 · ' + nf(ledgerSum) + 'G)');
+        entries.forEach(function(r){
+          var nm = String(r.name || '').trim() || '아이템';
+          var by = String(r.buyer || '').trim() || '구매자 미입력';
+          lines.push('· ' + nm + ' — ' + by + ' ' + nf(ledgerNum(r.price)) + 'G');
+        });
+        var buyers = buyerSummary();
+        if (buyers.length){
+          lines.push('');
+          lines.push('■ 구매자별 입금 합계');
+          buyers.forEach(function(b){
+            lines.push('· ' + (b.name || '구매자 미입력') + ' ' + nf(b.total) + 'G (' + b.count + '건)');
+          });
+        }
+        lines.push('');
+      }
+    }
     lines.push('· 탱커 1인 : ' + nf(pt) + 'G (x' + tanks + ')');
     lines.push('· 힐러 1인 : ' + nf(ph) + 'G (x' + heals + ')');
     lines.push('· 딜러 1인 : ' + nf(pd) + 'G (x' + dealers + ')');
@@ -1077,6 +1354,9 @@ footer.foot a{color:var(--gold-dim);text-decoration:none;border-bottom:1px dotte
   /* ---------- 이벤트 연결 ---------- */
   var distIds = ['d-total','d-members','d-tanks','d-heals','d-expense','d-leader-val','d-tank-val','d-heal-val'];
   distIds.forEach(function(id){ $(id).addEventListener('input', calcDist); });
+  $('d-total').addEventListener('input', function(){
+    if (!ledgerMode){ simpleTotal = ledgerNum($('d-total').value); saveLedger(); }
+  });
   ['d-leader-mode','d-tank-mode','d-heal-mode'].forEach(function(id){ $(id).addEventListener('change', calcDist); });
 
   Array.prototype.forEach.call(document.querySelectorAll('#c-fee-seg button'), function(b){
@@ -1118,6 +1398,7 @@ footer.foot a{color:var(--gold-dim);text-decoration:none;border-bottom:1px dotte
   });
 
   renderPreset();
+  initLedger();
   calcSpec();
   applyCash();
 })();
