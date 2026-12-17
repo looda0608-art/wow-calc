@@ -20,3 +20,27 @@ https://loodatools.com/wow-calc/
 ## 면책
 
 기본 시세·수수료 값은 예시입니다. 골드의 현금 거래는 게임 이용약관에서 금지되며 계정 제재로 이어질 수 있으므로, 계산 결과는 참고용으로만 사용하세요.
+
+---
+
+## 라이브 링크 · 허브
+
+**https://loodatools.com/wow-calc/** — 무가입·무료. 골드·경매 금액·인원은 브라우저 안에서만 계산하고 서버로 보내지 않습니다. 아이템별 낙찰 장부는 브라우저 `localStorage`에만 남습니다.
+
+[LoodaTools](https://loodatools.com/)의 일부입니다. [한국어 허브](https://loodatools.com/) · [English hub](https://loodatools.com/en/) · [게임 유틸 전체](https://loodatools.com/) · [소개](https://loodatools.com/about.html) · [개인정보처리방침](https://loodatools.com/privacy.html)
+
+## 함께 쓰는 계산기
+
+| 계산기 | 라이브 | 함께 보면 좋은 이유 |
+|---|---|---|
+| 와우 포에버 경매장 시세 조회기 | https://loodatools.com/wow-ah/ | 1시간 자동 갱신 시세로 골드 시세 확인 |
+| 와우 포에버 스탯·장인·보급품 | https://loodatools.com/wow-forever-tools/ | EP 비교·원가 계산 |
+| 와우 본섭 계산기 | https://loodatools.com/wow-retail-calc/ | 손님팟 분배·토큰 시세·경매장 수수료 |
+| 디아2R 계산기 | https://loodatools.com/d2r-calc/ | 룬 시세·거래 수수료 환산 |
+| 쌀먹 순수익 계산기 | https://loodatools.com/ssalmuk-calc/ | 골드 수익에서 전기세까지 뺀 실수령 |
+
+## 검색 키워드
+
+**한국어:** 와우 골팟 계산기, 골드 분배 계산, GDKP 분배금, 와우 클래식 계산기, 와우 포에버 계산기, 낙찰 장부, 공대 정산 문구, 풀도핑 비용, 골드 현금 환산, 판매 수수료 5%, 적중 캡, 무기숙련 305, 방어숙련 440, 무가입 계산기
+
+**English:** WoW Classic GDKP calculator, gold split calculator, WoW Forever gold calculator, consumable cost per raid, gold to cash calculator, melee hit cap calculator, spell hit cap 16%, defense skill 440, free no sign-up WoW tools
