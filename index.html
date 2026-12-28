@@ -836,6 +836,65 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
 })();
 </script>
 <!-- ideabox:end -->
+
+<div class="card" id="wc-guide">
+  <style>
+  #wc-guide p{font-size:12.5px;color:var(--muted);line-height:1.7;margin:6px 0}
+  #wc-guide ul{margin:6px 0 0;padding-left:18px;font-size:12.5px;color:var(--muted);line-height:1.7}
+  #wc-guide li{margin:4px 0}
+  #wc-guide a{color:#8fb6ff}
+  .wcg-tbl{width:100%;border-collapse:collapse;margin:8px 0 4px;font-size:12.3px;font-variant-numeric:tabular-nums}
+  .wcg-tbl th,.wcg-tbl td{border:1px solid var(--line);padding:6px 8px;text-align:left;color:var(--muted)}
+  .wcg-tbl th{color:var(--gold);font-weight:700;background:rgba(127,127,127,.06)}
+  .wcg-tbl td:first-child{white-space:normal}
+  .wcg-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  </style>
+  <h2>⚔️ 골팟 분배 공식 — 경비 · 공장 몫 · 탱힐 우대를 숫자로</h2>
+  <p>기본 예시(총 경매 12,500G · 25인: 탱커 3·힐러 5·딜러 17 · 경비 500G · 공장 몫 5% · 탱커 +50% · 힐러 +20%)가 계산되는 순서입니다(2026-12-28 기준).</p>
+  <div class="wcg-scroll"><table class="wcg-tbl">
+    <thead><tr><th>단계</th><th>계산</th><th>값</th></tr></thead>
+    <tbody>
+      <tr><td>경비 차감</td><td>12,500 − 500</td><td>12,000G</td></tr>
+      <tr><td>공장 몫 (경비 뺀 금액의 5%)</td><td>12,000 × 5%</td><td>600G</td></tr>
+      <tr><td>분배 풀</td><td>12,000 − 600</td><td>11,400G</td></tr>
+      <tr><td>가중치 합</td><td>탱 3×1.5 + 힐 5×1.2 + 딜 17×1.0</td><td>27.5</td></tr>
+      <tr><td>1단위 몫 (버림)</td><td>11,400 ÷ 27.5 = 414.5 → 414</td><td>414G</td></tr>
+      <tr><td><b>1인당 분배</b></td><td>딜러 414 / 탱커 414×1.5 / 힐러 414×1.2</td><td><b>414G · 621G · 497G</b></td></tr>
+      <tr><td>잔여 (공대비·팁)</td><td>3×621 + 5×497 + 17×414 = 11,386G</td><td>14G</td></tr>
+    </tbody>
+  </table></div>
+  <p>핵심은 <b>공장 몫을 경비를 뺀 금액에 곱한다</b>는 점과, <b>탱커·힐러 우대가 곱셈 가중치로 들어간다</b>는 점입니다. 탱커 +50%는 탱커 몫이 딜러의 1.5배가 된다는 뜻이고, 우대를 올리면 그만큼 딜러 1인 몫이 줄어듭니다. 골드는 버림이라 14G가 남는데, 공대비·팁·다음 레이드 이월로 처리하세요.</p>
+
+  <h2>🎯 스펙 캡 공식 — 보스 63레벨(방어도 315) 기준</h2>
+  <div class="wcg-scroll"><table class="wcg-tbl">
+    <thead><tr><th>무기숙련</th><th>방어도 차이</th><th>특수공격 미스</th><th>적중 캡</th><th>쌍수 평타 캡</th></tr></thead>
+    <tbody>
+      <tr><td>300</td><td>15</td><td>8.0%</td><td>9.0% (적중 1% 무시)</td><td>28.0%</td></tr>
+      <tr><td>305</td><td>10</td><td>6.0%</td><td>6.0%</td><td>25.0%</td></tr>
+      <tr><td>310</td><td>5</td><td>5.5%</td><td>5.5%</td><td>24.5%</td></tr>
+      <tr><td>315</td><td>0</td><td>5.0%</td><td>5.0%</td><td>24.0%</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><b>미스 공식</b> — 5% + 방어도 차이×0.1%(차이 10 이하) 또는 0.2%(차이 10 초과). 차이가 10을 넘으면 적중 1%를 무시하는 규칙이 붙어 300의 캡이 8%가 아니라 9%가 됩니다. 그래서 <b>300→305에서 캡이 3%p 줄어드는</b> 구간이 가장 큽니다.</li>
+    <li><b>쌍수 평타(흰색)</b> — 특수공격 캡에 19%를 더합니다. 300이면 28%, 305면 25%입니다.</li>
+    <li><b>보스 회피</b> — 무기숙련 300에서 6.5%, 315에서 5%로 줄어듭니다. 숙련(Expertise) 1점은 보스 회피·무막을 0.25%씩 줄여, 300 기준 26점이면 회피를 상쇄합니다(무막 14%는 56점).</li>
+    <li><b>방어숙련</b> — 1점당 치명타 0.04% 감소. 보스 치명타 5.6%를 없애려면 440점입니다. 강타(크러싱 15%)는 방어숙련으로 줄지 않아 방패 막기·생존기로 대응합니다.</li>
+    <li><b>주문 적중</b> — 63레벨 보스 상대 주문 미스는 16%입니다(저항과는 별개). 정밀함·억제 같은 적중 특성도 합산합니다.</li>
+  </ul>
+
+  <h2>🧪 도핑비와 손익 — 1회 365G면 딜러 순이익 49G</h2>
+  <p>기본 도핑 목록(영약·비약·음식·무기 기름·물약 등) 합계는 1회 365G입니다. 딜러 1인 분배금 414G에서 빼면 <b>레이드 1회 순이익은 49G</b>, 탱커(621G)는 256G, 힐러(497G)는 132G가 남습니다. 서버 경매장 시세가 바뀌면 항목별 단가를 직접 고쳐 계산하세요. 신규 레이드 오픈 직후 2~3주는 영약·비약 가격이 2배까지 오르니 그 주에는 비약으로 대체하는 공대도 많습니다.</p>
+
+  <h2>📌 기준일과 출처</h2>
+  <p>기준일: 2026-12-28. 적중·숙련·방어숙련 캡은 블리자드가 확인한 클래식 규칙(미스 = 5% + 차이×0.1~0.2%, 쌍수 +19%, 적중 무시 1%, 방어숙련 1점당 치명타 0.04% 감소)을 따랐고, 골드 시세·수수료 기본값은 예시값입니다. 이 계산기는 블리자드와 무관한 비공식 팬 도구입니다.</p>
+  <ul>
+    <li><a href="https://worldofwarcraft.blizzard.com/ko-kr/" target="_blank" rel="noopener nofollow">월드 오브 워크래프트 공식 홈페이지(블리자드)</a></li>
+    <li><a href="https://develop.battle.net/documentation/world-of-warcraft" target="_blank" rel="noopener nofollow">Battle.net API 문서 — WoW Game Data</a></li>
+    <li><a href="https://www.wowhead.com/" target="_blank" rel="noopener nofollow">Wowhead — 아이템·전문기술 데이터베이스</a></li>
+  </ul>
+</div>
+
 <div class="card faq">
   <h2>❓ 자주 묻는 질문</h2>
   <h3>골팟 분배금은 어떻게 계산하나요?</h3>
